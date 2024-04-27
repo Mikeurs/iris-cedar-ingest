@@ -1,0 +1,16 @@
+dev:
+  log_dir: ~/devlogs/iris_cedar_ingest
+  fernet_key: ~/.fernet_key
+  email_recipients:
+   - jonathan.tisack@beigene.com
+  queries:
+  - name: STUDY_LIST
+    file: queries/STUDY_LIST.sql
+    target_table: study_list
+    target_schema: iris_import
+    active: true
+test:
+  log_dir: /mnt/usrfiles/bgcrh/support/dsdi_test/iris_cedar_ingest
+  fernet_key: /.fernet_key
+  email_recipients:
+   - jonathan.tisack@beigene.com
