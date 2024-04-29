@@ -115,15 +115,19 @@ class Status:
         )
 
     @classmethod
-    def write_process_status(cls):
+    def write_process_status(cls, info: Optional[dict] = None):
         """Write the status of the process to process table in database based on subprocess data.
-        Call this once at the end of the process."""
+        Call this once at the end of the process.
+                Args:
+                    info (dict): Additional info to write to database.
+        """
         logger.info("Writing process status to database")
         cls._cursor.execute(
             """
             INSERT INTO etl.process_status
-            (run_id, process_name, start_at, end_at, n_subprocesses, n_worked, n_errored, log_file)
-            VALUES(?, ?, ?, ?, ?, ?, ?, ?);
+            (run_id, process_name, start_at, end_at, n_subprocesses, n_worked, n_errored, info, 
+            log_file)
+            VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?);
             """,
             cls._run_id,
             cls._process_name,
@@ -132,6 +136,7 @@ class Status:
             cls._subprocess_count,
             cls._work_count,
             cls._error_count,
+            json.dumps(info) if info is not None else None,
             cls._get_logfile(),
         )
 
