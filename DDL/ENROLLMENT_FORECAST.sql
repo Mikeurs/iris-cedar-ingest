@@ -18,22 +18,3 @@ CREATE TABLE [iris_import].[enrollment_forecast] (
 	[ETL_AT] DATETIME NOT null
 );
 
-CREATE TABLE [iris_import].[z_bkp_enrollment_forecast] (
-	[STUDY] [nvarchar](400) NULL, 
-	[REGION] [nvarchar](400) NULL, 
-	[FORECAST_ROWID] [nvarchar](100) NULL, 
-	[FORECAST_VERSION] [nvarchar](400) NULL, 
-	[VERSION_DATE] DATETIME NULL, 
-	[VERSION_STATUS] [nvarchar](200) NULL, 
-	[VERSION_COMMENTS] [nvarchar](4000) NULL, 
-	[TODO_CD] [nvarchar](200) NULL, 
-	[FORECAST_SEQUENCE] NUMERIC(22,7) NULL, 
-	[PERIOD] [nvarchar](100) NULL, 
-	[STUDY_PARAMETER_NAME] [nvarchar](4000) NULL, 
-	[SCREENING_COUNT] NUMERIC(22,7) NULL, 
-	[ENROLMENT_COUNT] NUMERIC(22,7) NULL, 
-	[SITE_INITIATION_COUNT] NUMERIC(22,7) NULL,
-	[ETL_BY] [nvarchar](64) NOT NULL,
-	[ETL_AT] DATETIME NOT null
-)
-
