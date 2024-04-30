@@ -49,6 +49,8 @@ def orchestrate(config: dict, secrets: dict) -> None:
             cedar.execute(sql)
             df = cedar.fetchall(df=True)
             logger.info(f"Query successful. Data has {df.shape[0]} rows.")
+            if df.shape[0] == 0:
+                raise RuntimeError(f"No data returned from CEDAR query {query['target_table']}")
             update_control(synapse, query["target_table"], False)
             write(df, synapse, secrets["synapse"], query, query_status)
             update_control(synapse, query["target_table"], True)
