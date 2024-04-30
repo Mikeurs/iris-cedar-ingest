@@ -2,6 +2,7 @@
 
 import logging
 import pandas as pd
+import re
 from bcpandas import SqlCreds, to_sql
 from iris_cedar_ingest.pyodbc_database import PyodbcDatabase
 from iris_cedar_ingest.status import Status
@@ -55,6 +56,12 @@ def write(
 
     # Load data to new table with bcp
     logger.info(f"Begin loading data to {new_target_table} with bcp")
+    # Replace any use of the delimiter and quote characters ('«', '»') in text fields
+    # These characters should very rarely be used but if they are then replace
+    # them with a dash '-', which is similar to how they will typically render
+    df[df.select_dtypes("object").columns] = df[df.select_dtypes("object").columns].map(
+        lambda x: re.sub("[«»]", "-", x), na_action="ignore"
+    )
     creds = SqlCreds(
         server=db["host"],
         database=db["database"],

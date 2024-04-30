@@ -36,7 +36,7 @@ def orchestrate(config: dict, secrets: dict) -> None:
 
     # Run ingestion
     for i, query in enumerate(queries, 1):
-        query_status = Status(f"Ingest {query['target_table']}")
+        query_status = Status(query["target_table"])
         logger.info(
             f"Beginning ingestion on query {query['target_table']} ({i} of {len(queries)})"
         )
