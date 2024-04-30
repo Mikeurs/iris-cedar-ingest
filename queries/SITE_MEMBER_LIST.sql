@@ -14,7 +14,9 @@ SELECT DISTINCT
                 t131205.country_name            COUNTRY,
                 t131205.postal_code             POSTAL_CODE,
                 t130209.aux1_changed_on_dt      STARTDATE,
-                t130209.aux2_changed_on_dt      ENDDATE
+                t130209.aux2_changed_on_dt      ENDDATE,
+    'etl.user' AS ETL_BY,
+    SYSDATE AS ETL_AT
                 
 FROM            CTMS_CDA.V_w_rxi_study_site_d T5105,
                 CTMS_CDA.V_w_rxi_study_site_con_dhl T130209,
