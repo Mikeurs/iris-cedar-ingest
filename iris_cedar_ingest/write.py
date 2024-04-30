@@ -21,7 +21,6 @@ def write(
     Load the data to that table with BCP
     Rename {target_table} to old_{target_table}
     Rename new_{target_table} to {target_table}
-    take its place.
 
     Args:
         df (pd.DataFrame): Data to write
@@ -32,6 +31,7 @@ def write(
     """
     target_table = f"[{target['target_schema']}].[{target['target_table']}]"
     new_target_table = f"[{target['target_schema']}].[new_{target['target_table']}]"
+    old_target_table = f"[{target['target_schema']}].[old_{target['target_table']}]"
 
     logger.info(f"Creating/replacing {new_target_table}")
     # If there is already a table called new_{target_table}, drop it
@@ -70,20 +70,17 @@ def write(
         if_exists="append",
         delimiter="«",
         quotechar="»",
-        use_tablock=True,
     )
     logger.info(f"Data load to {new_target_table} completed")
     status.did_work()
 
     # Rename original table and rename new table to replace it
     # If there is already a table called old_{target_table}, drop it
-    logger.info(
-        f"Dropping table [{target['target_schema']}].[old_{target['target_table']}]"
-    )
+    logger.info(f"Dropping table {old_target_table}")
     synapse.execute(
         f"""
-        IF OBJECT_ID (N'{new_target_table}', N'U') IS NOT NULL  
-        DROP TABLE [{target['target_schema']}].[old_{target['target_table']}]; 
+        IF OBJECT_ID (N'{old_target_table}', N'U') IS NOT NULL  
+        DROP TABLE {old_target_table}; 
         """
     )
     logger.info(f"Renaming {target_table} to old_{target['target_table']}")

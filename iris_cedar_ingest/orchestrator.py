@@ -36,9 +36,9 @@ def orchestrate(config: dict, secrets: dict) -> None:
 
     # Run ingestion
     for i, query in enumerate(queries, 1):
-        query_status = Status(f"Ingest {query['name']}")
+        query_status = Status(f"Ingest {query['target_table']}")
         logger.info(
-            f"Beginning ingestion on query {query['name']} ({i} of {len(queries)})"
+            f"Beginning ingestion on query {query['target_table']} ({i} of {len(queries)})"
         )
         # pylint: disable=broad-exception-caught
         # Catch any exception for the given query, log it, and move to the next
@@ -50,16 +50,18 @@ def orchestrate(config: dict, secrets: dict) -> None:
             df = cedar.fetchall(df=True)
             logger.info(f"Query successful. Data has {df.shape[0]} rows.")
             if df.shape[0] == 0:
-                raise RuntimeError(f"No data returned from CEDAR query {query['target_table']}")
+                raise RuntimeError(
+                    f"No data returned from CEDAR query {query['target_table']}"
+                )
             update_control(synapse, query["target_table"], False)
             write(df, synapse, secrets["synapse"], query, query_status)
             update_control(synapse, query["target_table"], True)
         except Exception as e:
             logger.exception(e)
-            logger.warning(f"Ingestion failed for query {query['name']}.")
+            logger.warning(f"Ingestion failed for query {query['target_table']}.")
             query_status.error(repr(e))
-
-        logger.info(f"Ingestion complete for {query['name']}")
+        else:
+            logger.info(f"Ingestion complete for {query['target_table']}")
         query_status.write()
 
     Status.write_process_status()
