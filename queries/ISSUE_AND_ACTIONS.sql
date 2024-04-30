@@ -1,4 +1,4 @@
-select distinct select distinct STUDY	
+select distinct STUDY	
 STUDY_REGION	,
 STUDY_SITE	,
 ISSUE_ID	,
@@ -23,7 +23,9 @@ ESCALATION_ASSIGNED_TO_DATE	,
 CURRENT_UPDATES	,
 DUPLICATE	,
 MANAGER_OR_DIRECTOR_COMMENTS	,
-ROOT_CAUSE	
+ROOT_CAUSE	,
+'etl.user' AS ETL_BY,
+SYSDATE AS ETL_AT
 from (SELECT ptcl.ptcl_num                AS study,
        rgn.region_cd                AS study_region,
        s_ptcl_site_ls.site_num      AS study_site,
