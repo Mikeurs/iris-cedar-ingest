@@ -1,8 +1,8 @@
 """Write pandas dataframes to Synapse via bcp utility"""
 
 import logging
-import pandas as pd
 import re
+import pandas as pd
 from bcpandas import SqlCreds, to_sql
 from iris_cedar_ingest.pyodbc_database import PyodbcDatabase
 from iris_cedar_ingest.status import Status
