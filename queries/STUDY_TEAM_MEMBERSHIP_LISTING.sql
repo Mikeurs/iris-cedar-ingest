@@ -21,7 +21,9 @@ SELECT DISTINCT
                                                 END
                 END                          AS TEAM_MEMBER_ACTIVE,
                 t150689.effective_to_dt as END_DATE,
-                t150689.team_member_comments TEAM_MEMBER_COMMENT
+                t150689.team_member_comments TEAM_MEMBER_COMMENT,
+    'etl.user' AS ETL_BY,
+    SYSDATE AS ETL_AT
                            
 FROM            CTMS_CDA.V_w_employee_d T107602,
                 CTMS_CDA.V_w_rxi_study_team_dhl T150689,

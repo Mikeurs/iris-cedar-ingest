@@ -1,16 +1,19 @@
 SELECT DISTINCT
-PTCL.PTCL_NUM as STUDY,
-S_CL_PTCL_LS.REGION_CD as STUDY_REGION,
+0 AS S_0,
 P1.ATTRIB_34 as Activity_Type,
-S_EVT_ACT.NAME Name,
+S_EVT_ACT_X.ATTRIB_28 Actual_Date,
 S_EVT_ACT_X.ATTRIB_26 Baseline_Date,
 S_EVT_ACT_X.ATTRIB_27 Current_Planned,
-S_EVT_ACT_X.ATTRIB_28 Actual_Date,
-P1.NAME as Milestone_Template_Name,
+S_EVT_ACT.COMMENTS_LONG Milestone_Activity_comments,
 P1.ATTRIB_43 Milestone_Status,
 P1.COMMENTS Milestone_Template_comments,
+P1.NAME as Milestone_Template_Name,
+S_EVT_ACT.NAME Name,
 S_EVT_ACT_X.ATTRIB_29 Original_Baseline, 
-S_EVT_ACT.COMMENTS_LONG Milestone_Activity_comments
+PTCL.PTCL_NUM as STUDY,
+S_CL_PTCL_LS.REGION_CD as STUDY_REGION,
+'etl.user' AS ETL_BY,
+SYSDATE AS ETL_AT
 FROM CTMS_CDA.V_S_EVT_ACT S_EVT_ACT,CTMS_CDA.V_S_EVT_ACT_X S_EVT_ACT_X,
 ( SELECT 
 S_EVT_ACT.ROW_ID,

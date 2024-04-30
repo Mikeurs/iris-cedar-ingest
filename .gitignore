@@ -11,3 +11,12 @@ launch.json
 
 # Logs
 sqlnet.log
+
+# .venv files
+.venv
+
+# key files
+key
+
+# gitignore
+.gitignore

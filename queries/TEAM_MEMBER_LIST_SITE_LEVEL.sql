@@ -1,4 +1,5 @@
 SELECT DISTINCT
+                0 AS S0,
                 t5105.study_site_identification STUDY_SITE_ID__,
                 t5105.study_name               STUDY ,
                 t5105.site_name                 SITE_NAME,
@@ -20,7 +21,9 @@ SELECT DISTINCT
                                                                 ELSE 'N'
                                                 END
                 END                             AS TEAM_MEMBER_ACTIVE,
-                t130235.team_member_comments    TEAM_MEMBER_COMMENT
+                t130235.team_member_comments    TEAM_MEMBER_COMMENT,
+    'etl.user' AS ETL_BY,
+    SYSDATE AS ETL_AT
    
         
                 

@@ -1,8 +1,9 @@
 SELECT 
+       0 as S_0,
        T5105.integration_id                        PROTOCOL_SITE_ROW_ID_,
        T5105.study_site_identification                STUDY_SITE_ID__,
-       T5105.num_subj_enrl                         ENROLLED,
-       T5105.num_subj_scrn                         SCREENED,
+       T5105.num_subj_enrl                         "_ENROLLED",
+       T5105.num_subj_scrn                         "_SCREENED",
        T5105.study_site_city                       CITY,
        T5105.study_site_country                    COUNTRY,
        T5105.flex_attrib_1_char                   EDC_SITE_NO,
@@ -15,14 +16,16 @@ SELECT
        T5105.study_status_code                     STUDY_STATUS,
        T5105.study_name                            STUDY,
        T5105.study_site_status_code                STUDY_SITE_STATUS,
-       T4309.first_subject_enrollment_dt           ST_SUBJECT_ENROLLED_DATE,
+       T4309.first_subject_enrollment_dt           "_1ST_SUBJECT_ENROLLED_DATE",
        T5105.study_site_initiation_dt              SITE_INITIATED_DATE,
        T5105.study_site_termination_dt             SITE_TERMINATED_DATE,
-       Sum(T105531.planned_subject_enrollment_cnt) AS SUBJECTS_PLANNED_FOR_STUDY_SITE,
-       Min(T4309.first_subject_screened_dt)  AS ST_SUBJECT_SCREENED_DATE,
-       Max(T4309.ls_enrld_dt)                AS LAST_SUBJECT_ENROLLED_DATE_,
+       Sum(T105531.planned_subject_enrollment_cnt) AS "__SUBJECTS_PLANNED_FOR_STUDY_SITE",
+       Min(T4309.first_subject_screened_dt)  AS "_1ST_SUBJECT_SCREENED_DATE",
+       Max(T4309.ls_enrld_dt)                AS "_LAST_SUBJECT_ENROLLED_DATE_",
        Max(T4309.latest_subject_enrolled_dt) AS LATEST_SUBJECT_ENROLLED_DATE,
-       Max(T4309.latest_subject_screened_dt) AS LATEST_SUBJECT_SCREENED_DATE
+       Max(T4309.latest_subject_screened_dt) AS LATEST_SUBJECT_SCREENED_DATE,
+    'etl.user' AS ETL_BY,
+    SYSDATE AS ETL_AT
 FROM   CTMS_CDA.V_w_rxi_site_enrlmnt_pln_f T105531,
        CTMS_CDA.V_w_rxi_study_site_d T5105,
        CTMS_CDA.V_w_rxi_subject_prtcptn_a T4309

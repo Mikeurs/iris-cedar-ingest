@@ -22,8 +22,10 @@ SELECT DISTINCT
                       ELSE 'N'
                     END
                 END AS TEAM_MEMBER_ACTIVE,
+                T150903.team_member_comments TEAM_MEMBER_COMMENT,
                 T150903.effective_to_dt  as END_DATE,
-                T150903.team_member_comments TEAM_MEMBER_COMMENT
+    'etl.user' AS ETL_BY,
+    SYSDATE AS ETL_AT
 FROM   CTMS_CDA.V_w_employee_d T107602 /* Dim_W_EMPLOYEE_D */,
        CTMS_CDA.V_w_rxi_study_region_team_dhl T150903 /* Dim_W_RXI_STUDY_REGION_TEAM_DHL */
        ,

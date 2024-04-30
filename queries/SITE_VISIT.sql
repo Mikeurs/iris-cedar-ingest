@@ -1,4 +1,6 @@
-SELECT DISTINCT t139753.assgined_to                   ASSGINED_TO,
+SELECT DISTINCT 
+                0 AS S_0,
+                t139753.assgined_to                   ASSGINED_TO,
                 t139753.confirmation_letter_sent_dt  CONFIRMATION_LETTER_SENT_DATE ,
                 t139753.days_on_site                 DAYS_ON_SITE ,
                 t139753.first_submission_dt           FIRST_SUBMISSION_DATE,
@@ -20,7 +22,9 @@ SELECT DISTINCT t139753.assgined_to                   ASSGINED_TO,
                 t5105.region_name                    REGION_NAME ,
                 t5105.site_name                       SITE_NAME,
                 t5105.study_name                     STUDY ,
-                t5105.study_site_identification       STUDY_SITE_ID__
+                t5105.study_site_identification       STUDY_SITE_ID__,
+    'etl.user' AS ETL_BY,
+    SYSDATE AS ETL_AT
 FROM            CTMS_CDA.V_w_rxi_site_visit_d T139753,
                 CTMS_CDA.V_w_rxi_study_site_d T5105,
                 CTMS_CDA.V_w_hs_study_site_access_sec T124889,
