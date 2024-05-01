@@ -63,13 +63,16 @@ def write(
     # removing the need to quote text fields.
     # The LF characters will be replaced back in the destination table after the import.
     df[df.select_dtypes("object").columns] = df[df.select_dtypes("object").columns].map(
+        lambda x: re.sub("\r\n", "\n", x), na_action="ignore"
+    )
+    df[df.select_dtypes("object").columns] = df[df.select_dtypes("object").columns].map(
         lambda x: re.sub("\n", "\r", x), na_action="ignore"
     )
-    # Replace any use of the delimiter and quote characters ('«', '»') in text fields
-    # These characters should very rarely be used but if they are then replace
-    # them with a dash '-', which is similar to how they will typically render
+    # Remove any use of the delimiter and quote characters (ASCII 29 and 30) in text fields
+    # These control characters should not be used but if they are then remove them
+    # In most circumstances these characters don't render, so it should make no difference
     df[df.select_dtypes("object").columns] = df[df.select_dtypes("object").columns].map(
-        lambda x: re.sub("[«»]", "-", x), na_action="ignore"
+        lambda x: re.sub("[" + chr(29) + chr(30) + "]", "", x), na_action="ignore"
     )
     creds = SqlCreds(
         server=db["host"],
@@ -84,8 +87,8 @@ def write(
         creds=creds,
         index=False,
         if_exists="append",
-        delimiter="«",
-        quotechar="»",
+        delimiter=chr(29),
+        quotechar=chr(30),
         debug=True,
     )
     logger.info(f"Data load to {new_target_table} completed")
