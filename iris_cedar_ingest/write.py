@@ -94,6 +94,19 @@ def write(
     logger.info(f"Data load to {new_target_table} completed")
     status.did_work()
 
+    # Verify row counts
+    logger.info(f"Verifying row counts in {new_target_table} are equal to dataframe")
+    db_row_count = synapse.query(f"SELECT COUNT(*) FROM {new_target_table}")[0][0]
+    if db_row_count != df.shape[0]:
+        raise RuntimeError(
+            f"""Verification failed. Synapse table {new_target_table} has {db_row_count} 
+            rows but pandas dataframe has {df.shape[0]} rows."""
+        )
+    logger.info(
+        f"Verification passed. Both table and dataframe have {db_row_count} rows."
+    )
+    status["row_count"] = db_row_count
+
     # Create new2_{target_table} with LF characters replaced back in
     logger.info(f"Create table {new2_target_table}")
     select_list = []
@@ -139,16 +152,3 @@ def write(
     synapse.execute(f"RENAME OBJECT {target_table} TO old_{target['target_table']}")
     logger.info(f"Renaming {new2_target_table} to {target['target_table']}")
     synapse.execute(f"RENAME OBJECT {new2_target_table} TO {target['target_table']}")
-
-    # Verify row counts
-    logger.info(f"Verifying row counts in {target_table} are equal to dataframe")
-    db_row_count = synapse.query(f"SELECT COUNT(*) FROM {target_table}")[0][0]
-    if db_row_count != df.shape[0]:
-        raise RuntimeError(
-            f"""Verification failed. Synapse table {target_table} has {db_row_count} 
-            rows but pandas dataframe has {df.shape[0]} rows."""
-        )
-    logger.info(
-        f"Verification passed. Both table and dataframe have {db_row_count} rows."
-    )
-    status["row_count"] = db_row_count
