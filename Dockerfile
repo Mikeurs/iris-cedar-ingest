@@ -1,0 +1,11 @@
+FROM gitlab-ea.beigenecorp.net:5050/dsoe_si/dataexe_containers/py-etl3.9.18:latest
+
+WORKDIR /usr/src/app
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY config.yaml pyproject.toml secrets ./
+COPY iris_cedar_ingest ./iris_cedar_ingest/
+
+ENTRYPOINT ["python", "-m", "iris_cedar_ingest"]
