@@ -1,4 +1,4 @@
-dev:
+workbench:
   log_dir: ~/devlogs/iris_cedar_ingest
   fernet_key: ~/.fernet_key
   email_recipients:
@@ -72,8 +72,77 @@ dev:
     target_table: TEAM_MEMBER_LIST_SITE_LEVEL
     target_schema: iris_import
     active: true
-test:
-  log_dir: /mnt/usrfiles/bgcrh/support/dsdi_test/iris_cedar_ingest
+dev:
+  log_dir: /mnt/usrfiles/bgcrh/support/dsdi_test/iris-cedar-ingest/logs
   fernet_key: /.fernet_key
   email_recipients:
    - jonathan.tisack@beigene.com
+  queries:
+  - file: queries/ENROLLMENT_FORECAST.sql
+    target_table: ENROLLMENT_FORECAST
+    target_schema: iris_import
+    active: true
+  - file: queries/ISSUE_AND_ACTIONS.sql
+    target_table: ISSUE_AND_ACTIONS
+    target_schema: iris_import
+    active: true
+  - file: queries/PD.sql
+    target_table: PD
+    target_schema: iris_import
+    active: true
+  - file: queries/REGION_LIST.sql
+    target_table: REGION_LIST
+    target_schema: iris_import
+    active: true
+  - file: queries/REGION_MILESTONES.sql
+    target_table: REGION_MILESTONES
+    target_schema: iris_import
+    active: true
+  - file: queries/SITE_LIST.sql
+    target_table: SITE_LIST
+    target_schema: iris_import
+    active: true
+  - file: queries/SITE_MEMBER_LIST.sql
+    target_table: SITE_MEMBER_LIST
+    target_schema: iris_import
+    active: true
+  - file: queries/SITE_MILESTONES.sql
+    target_table: SITE_MILESTONES
+    target_schema: iris_import
+    active: true
+  - file: queries/SITE_VISIT.sql
+    target_table: SITE_VISIT
+    target_schema: iris_import
+    active: true
+  - file: queries/STUDY_ACTIVITY_PLAN.sql
+    target_table: STUDY_ACTIVITY_PLAN
+    target_schema: iris_import
+    active: true
+  - file: queries/STUDY_LIST.sql
+    target_table: STUDY_LIST
+    target_schema: iris_import
+    active: true
+  - file: queries/STUDY_MILESTONES.sql
+    target_table: STUDY_MILESTONES
+    target_schema: iris_import
+    active: true
+  - file: queries/STUDY_PARAMETER_LISTING.sql
+    target_table: STUDY_PARAMETER_LISTING
+    target_schema: iris_import
+    active: true
+  - file: queries/STUDY_REGION_TEAM_MEMBERSHIP_LISTING.sql
+    target_table: STUDY_REGION_TEAM_MEMBERSHIP_LISTING
+    target_schema: iris_import
+    active: true
+  - file: queries/STUDY_TEAM_MEMBERSHIP_LISTING.sql
+    target_table: STUDY_TEAM_MEMBERSHIP_LISTING
+    target_schema: iris_import
+    active: true
+  - file: queries/SUBJECT_STATUS_BY_SITE.sql
+    target_table: SUBJECT_STATUS_BY_SITE
+    target_schema: iris_import
+    active: true
+  - file: queries/TEAM_MEMBER_LIST_SITE_LEVEL.sql
+    target_table: TEAM_MEMBER_LIST_SITE_LEVEL
+    target_schema: iris_import
+    active: true
