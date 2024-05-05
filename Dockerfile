@@ -7,5 +7,6 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY config.yaml pyproject.toml secrets ./
 COPY iris_cedar_ingest ./iris_cedar_ingest/
+COPY queries ./queries/
 
 ENTRYPOINT ["python", "-m", "iris_cedar_ingest"]
