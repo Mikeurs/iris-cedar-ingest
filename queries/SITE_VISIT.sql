@@ -23,9 +23,9 @@ SELECT DISTINCT
                 t5105.site_name                       SITE_NAME,
                 t5105.study_name                     STUDY ,
                 t5105.study_site_identification       STUDY_SITE_ID__,
-                T139753.CREATE_BY as CREATE_BY
-    'etl.user' AS ETL_BY,
-    SYSDATE AS ETL_AT
+                T139753.CREATE_BY as CREATE_BY,
+                'etl.user' AS ETL_BY,
+                SYSDATE AS ETL_AT
 FROM            CTMS_CDA.V_w_rxi_site_visit_d T139753,
                 CTMS_CDA.V_w_rxi_study_site_d T5105,
                 CTMS_CDA.V_w_hs_study_site_access_sec T124889,
