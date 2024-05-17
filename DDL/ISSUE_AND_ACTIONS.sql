@@ -1,5 +1,6 @@
 
 CREATE TABLE [iris_import].[ISSUE_AND_ACTIONS] (
+	[STUDY] [nvarchar](4000) NULL,
 	[STUDY_REGION] [nvarchar](4000) NULL, 
 	[STUDY_SITE] [nvarchar](4000) NULL, 
 	[ISSUE_ID] [nvarchar](4000) NULL, 
