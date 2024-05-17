@@ -1,6 +1,6 @@
 
 CREATE TABLE [iris_import].[TEAM_MEMBER_LIST_SITE_LEVEL] (
-	[S0] BIGINT NULL, 
+	[S_0] BIGINT NULL, 
 	[STUDY_SITE_ID__] [nvarchar](4000) NULL, 
 	[STUDY] [nvarchar](4000) NULL, 
 	[SITE_NAME] [nvarchar](4000) NULL, 

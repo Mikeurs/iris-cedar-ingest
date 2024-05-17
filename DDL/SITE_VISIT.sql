@@ -24,6 +24,7 @@ CREATE TABLE [iris_import].[SITE_VISIT] (
 	[SITE_NAME] [nvarchar](4000) NULL, 
 	[STUDY] [nvarchar](4000) NULL, 
 	[STUDY_SITE_ID__] [nvarchar](4000) NULL, 
+	[CREATE_BY] [nvarchar](4000) NULL, 
 	[ETL_BY] [nvarchar](4000) NULL, 
 	[ETL_AT] DATETIME NULL
 )

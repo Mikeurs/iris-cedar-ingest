@@ -1,5 +1,5 @@
 SELECT DISTINCT
-                0 AS S0,
+                0 AS S_0,
                 t5105.study_site_identification STUDY_SITE_ID__,
                 t5105.study_name               STUDY ,
                 t5105.site_name                 SITE_NAME,
