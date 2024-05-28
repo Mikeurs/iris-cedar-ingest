@@ -3,6 +3,17 @@
 See Sharepoint for detailed documentation https://beigeneo365.sharepoint.com/:f:/s/GSSS/EtQWtf1pB_xMvkvgCXbzeWQBWNbG1xsIsA0kIcWguaqRZQ?e=fLqZs9.
 
 
+## Git flow
+
+The flow for implementing an update is:
+
+Create feature branch -> Merge to staging branch -> Merge to main branch. 
+
+Direct commits to staging and main are not allowed. Only merge to main from staging. Only merge complete features to staging.
+
+![](./docs/images/staging-gitflow.png)
+
+
 ## Deployment
 
 The CI/CD pipeline for this project creates container images in the project container registry. The containers are tagged with the branch name. The execution server can then pull the appropriate container depending on the environment:
@@ -13,8 +24,5 @@ The CI/CD pipeline for this project creates container images in the project cont
 
 The run-*.sh file at the top level of the repository is intended to be run on the validation and production execution servers. It will pull the appropriate image based on the hostname.
 
-## Git flow
-
-The flow for implementing an update to production is:
-
-Create feature branch -> Merge to staging branch -> Merge to main branch. Direct commits to staging and main are not allowed. Only merge to main from staging. Only merge complete features to staging.
+- The act of merging to the staging branch constitutes a deployment to the validation environment.
+- The act of merging to the main branch constitutes a deployment to the production environment.

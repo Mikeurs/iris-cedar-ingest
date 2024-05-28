@@ -20,3 +20,7 @@ key
 
 # gitignore
 .gitignore
+
+# Rendering markdown
+README.html
+README_files/
