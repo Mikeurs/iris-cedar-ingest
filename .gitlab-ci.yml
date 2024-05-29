@@ -35,7 +35,8 @@ lint:
     - mypy --ignore-missing-imports $PACKAGE_NAME
     - pylint --rcfile=pyproject.toml $PACKAGE_NAME || pylint-exit --error-fail --warn-fail $?
 
-docker-build:
+# Hidden job that doesn't run--jobs below will extend from this
+.docker-build:
   # Use the official docker image.
   image: docker:cli
   tags: 
@@ -47,7 +48,7 @@ docker-build:
     DOCKER_IMAGE_NAME: $CI_REGISTRY_IMAGE:$CI_COMMIT_REF_SLUG
   before_script:
     - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" $CI_REGISTRY
-  # All branches are tagged with $DOCKER_IMAGE_NAME (defaults to commit ref slug)
+  # All branches are tagged with branch/tag name
   script:
     - docker build --pull -t "$DOCKER_IMAGE_NAME" .
     - docker push "$DOCKER_IMAGE_NAME"
@@ -57,3 +58,14 @@ docker-build:
       exists:
         - Dockerfile
 
+build-prod:
+  extends: .docker-build
+  environment: production
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+
+build-val:
+  extends: .docker-build
+  environment: validation
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "staging"'
