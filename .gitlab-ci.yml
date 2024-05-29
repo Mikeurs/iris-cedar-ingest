@@ -69,3 +69,11 @@ build-val:
   environment: validation
   rules:
     - if: '$CI_COMMIT_BRANCH == "staging"'
+
+build-dev:
+  extends: .docker-build
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "staging"'
+      when: never
+    - if: '$CI_COMMIT_BRANCH == "main"'
+      when: never
