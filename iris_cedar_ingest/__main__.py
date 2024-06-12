@@ -10,7 +10,7 @@ from iris_cedar_ingest import si_logging
 from iris_cedar_ingest.orchestrator import orchestrate
 
 logger = logging.getLogger("main")
-VERSION = "0.0.1"
+VERSION = "1.0.0"
 
 
 def main() -> None:
@@ -24,7 +24,7 @@ def main() -> None:
         "environment",
         type=str,
         help="Environment to run in",
-        choices=["dev", "test", "prod"],
+        choices=["workbench", "dev", "test", "prod"],
     )
     parser.add_argument(
         "--log",
