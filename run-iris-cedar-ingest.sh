@@ -4,19 +4,27 @@
 #
 # Prerequisites:
 # 1) An authfile with permission to pull the image must 
-#    exist at ~/authfiles/iris-cedar-ingest-auth.json 
+#    exist at ~/auth.json 
 # 2) The fernet key file must exist at ~/.fernet_key.
 #
 # Usage: in dev environment, an argument must be supplied with
-# the branch name of the container to run. In test and prod,
-# no argument is required.
+# the tag name of the container to run. The tag will be the same
+# or similar to the branch the container is based on. In val
+# and prod, no argument is required.
+
+REPOSITORY="iris-cedar-ingestion"
 
 case $HOSTNAME in
     uw2c-dataexe-d)
+        if [ $# -eq 0 ]; then
+            echo "Error: must provide a tag name for the container to run when running in dev environment."
+            echo "Usage: $0 <tag-name>"
+            exit 1
+        fi
         ENVIRONMENT="dev"
         TAG="$1"
         ;;
-    uw2c-dataexe-t)
+    uw2c-dataexe-v)
         ENVIRONMENT="test"
         TAG="staging"
         ;;
@@ -32,11 +40,11 @@ esac
 
 podman run --pull=always \
 --rm \
---authfile ~/authfiles/iris-cedar-ingest-auth.json \
---name iris-cedar-ingest \
+--authfile ~/auth.json \
+--name $REPOSITORY \
 --network host \
 --mount type=bind,source=/home/svc.rsvc@beigenecorp.net/.fernet_key,target=/.fernet_key  \
 -v /mnt/usrfiles:/mnt/usrfiles:rw \
 --userns=keep-id \
 --group-add keep-groups \
-gitlab-ea.beigenecorp.net:5050/dsoe_si/iris-cedar-ingestion:$TAG --log=INFO $ENVIRONMENT
+gitlab-ea.beigenecorp.net:5050/dsoe_si/$REPOSITORY:$TAG --log=INFO $ENVIRONMENT
