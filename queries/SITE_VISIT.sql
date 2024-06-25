@@ -21,8 +21,8 @@ SELECT DISTINCT
 	T5105.study_site_principal_inv_name   AS PRINCIPAL_INVESTIGATOR,
 	T5105.region_name                     AS REGION_NAME,
 	T5105.site_name                       AS SITE_NAME,
-	T5105.study_name                      AS STUDY,
-	T5105.study_site_identification       AS STUDY_SITE_ID__,
+	T139753.study_name                      AS STUDY,
+	T139753.study_site_identification       AS STUDY_SITE_ID__,
 	T139753.create_by                     AS CREATE_BY,
 	'etl.user' AS ETL_BY,
 	SYSDATE AS ETL_AT
