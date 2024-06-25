@@ -14,17 +14,19 @@ select distinct
     'etl.user' AS ETL_BY,
     SYSDATE AS ETL_AT
 from 
-     CTMS_CDA.V_W_ACTIVITY_F T130587 /* Fact_W_ACTIVITY_F */ ,
-     CTMS_CDA.V_W_LOV_D T134193 /* Dim_W_LOV_D_Activity_Type */ ,
-     CTMS_CDA.V_W_LOV_D T135817 /* Dim_W_LOV_D_Activity_Sub_Type */ ,
-     CTMS_CDA.V_W_RXI_STUDY_D T5079 /* Dim_W_RXI_STUDY_D */ 
-where  ( 
-		T5079.ROW_WID = T130587.STUDY_WID 
-		and T5079.FLEX_ATTRIB_15_CHAR = 'Y' 
-		and T130587.DELETE_FLG = 'N' 
-		and T130587.P_TEMPLATE = 'Beigene Multi-Cohort Study Additional Milestone' 
-		and nvl(T5079.DELETE_FLG , 'N') = 'N' 
-		and nvl(T5079.MERGE_FLAG , 'N') = 'N' 
-		and T130587.ACT_TYPE_WID = T134193.ROW_WID 
-		and T130587.ACT_SUBTYPE_WID = T135817.ROW_WID 
-		) 
+V_W_HS_STUDY_ACCESS_SEC T124869 /* Dim_W_HS_STUDY_ACCESS_SEC */ ,
+     V_W_ACTIVITY_F T130587 /* Fact_W_ACTIVITY_F */ ,
+     V_W_LOV_D T134193 /* Dim_W_LOV_D_Activity_Type */ ,
+     V_W_LOV_D T135817 /* Dim_W_LOV_D_Activity_Sub_Type */ ,
+     V_W_RXI_STUDY_D T5079 /* Dim_W_RXI_STUDY_D */ 
+where  ( T5079.ROW_WID = T124869.STUDY_WID 
+and T5079.ROW_WID = T130587.STUDY_WID
+ and T5079.FLEX_ATTRIB_15_CHAR = 'Y' 
+ and T124869.STUDY_WID = T130587.STUDY_WID 
+ and T130587.DELETE_FLG = 'N'
+ and T130587.P_TEMPLATE = 'Beigene Multi-Cohort Study Additional Milestone' 
+ and nvl(T5079.DELETE_FLG , 'N') = 'N' 
+ and nvl(T5079.MERGE_FLAG , 'N') = 'N' 
+ and T130587.ACT_TYPE_WID = T134193.ROW_WID 
+ and T130587.ACT_SUBTYPE_WID = T135817.ROW_WID 
+ and nvl(T124869.APPLICATION_USER_WID , 0) = 0 ) 
