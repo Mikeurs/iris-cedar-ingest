@@ -26,16 +26,24 @@ SELECT
        Max(T4309.latest_subject_screened_dt) AS LATEST_SUBJECT_SCREENED_DATE,
     'etl.user' AS ETL_BY,
     SYSDATE AS ETL_AT
-FROM   CTMS_CDA.V_w_rxi_site_enrlmnt_pln_f T105531,
-       CTMS_CDA.V_w_rxi_study_site_d T5105,
-       CTMS_CDA.V_w_rxi_subject_prtcptn_a T4309
-WHERE  ( T4309.study_site_wid = T5105.row_wid
-         AND T5105.row_wid = T105531.study_site_wid
-         AND T105531.delete_flg = 'N'
-         AND T105531.merge_flag = 'N'
-         AND Nvl(T5105.delete_flg, 'N') = 'N'
-         AND Nvl(T5105.merge_flag, 'N') = 'N'
-		 )
+from 
+     CTMS_CDA.V_W_RXI_SITE_ENRLMNT_PLN_F T105531 /* Fact_W_RXI_SITE_ENRLMNT_PLN_F */ ,
+     CTMS_CDA.V_W_HS_STUDY_SITE_ACCESS_SEC T124889 /* Dim_W_HS_STUDY_SITE_ACCESS_SEC */ ,
+     CTMS_CDA.V_W_RXI_STUDY_SITE_D T5105 /* Dim_W_RXI_STUDY_SITE_D */ ,
+     CTMS_CDA.V_W_RXI_SUBJECT_PRTCPTN_A T4309 /* Fact_Agg_W_RXI_SUBJECT_PRTCPTN_A */ 
+where  ( T5105.STUDY_SITE_PRINCIPAL_INV_NAME not in ('No data available') 
+		and T5105.SITE_NAME not in ('No data available') 
+		and T4309.STUDY_SITE_WID = T5105.ROW_WID 
+		and T4309.STUDY_SITE_WID = T124889.STUDY_SITE_WID 
+		and T5105.ROW_WID = T105531.STUDY_SITE_WID 
+		and T5105.ROW_WID = T124889.STUDY_SITE_WID 
+		and T105531.STUDY_SITE_WID = T124889.STUDY_SITE_WID 
+		and T105531.DELETE_FLG = 'N' 
+		and T105531.MERGE_FLAG = 'N' 
+		and T124889.APPLICATION_USER_WID = 0 
+		and nvl(T5105.DELETE_FLG , 'N') = 'N' 
+		and nvl(T5105.MERGE_FLAG , 'N') = 'N' 
+		and nvl(T124889.APPLICATION_USER_WID , 0) = 0 )
 GROUP  BY T4309.first_subject_enrollment_dt,
           T5105.integration_id,
           T5105.row_wid,
@@ -57,5 +65,4 @@ GROUP  BY T4309.first_subject_enrollment_dt,
           T5105.region_name,
           T5105.num_subj_enrl,
           T5105.num_subj_scrn 
-          
 ORDER BY 1
