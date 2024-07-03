@@ -2,7 +2,7 @@ workbench:
   log_dir: ~/devlogs/iris_cedar_ingest
   fernet_key: ~/.fernet_key
   email_recipients:
-   - jonathan.tisack@beigene.com
+   - dsoe_si@beigene.com
   queries:
   - file: queries/ENROLLMENT_FORECAST.sql
     target_table: ENROLLMENT_FORECAST
@@ -76,7 +76,7 @@ dev:
   log_dir: /mnt/usrfiles/bgcrh/support/dsdi_test/iris-cedar-ingest/logs
   fernet_key: /.fernet_key
   email_recipients:
-   - jonathan.tisack@beigene.com
+   - dsoe_si@beigene.com
   queries:
   - file: queries/ENROLLMENT_FORECAST.sql
     target_table: ENROLLMENT_FORECAST
@@ -150,7 +150,7 @@ test:
   log_dir: /mnt/usrfiles/bgcrh/support/dsdi_test/iris-cedar-ingest/logs
   fernet_key: /.fernet_key
   email_recipients:
-   - jonathan.tisack@beigene.com
+   - dsoe_si@beigene.com
   queries:
   - file: queries/ENROLLMENT_FORECAST.sql
     target_table: ENROLLMENT_FORECAST
@@ -224,7 +224,7 @@ prod:
   log_dir: /mnt/usrfiles/bgcrh/support/RAdmin/DATA_EXECUTION_LOGS/IRIS_CEDAR_INGEST
   fernet_key: /.fernet_key
   email_recipients:
-   - jonathan.tisack@beigene.com
+   - dsoe_si@beigene.com
   queries:
   - file: queries/ENROLLMENT_FORECAST.sql
     target_table: ENROLLMENT_FORECAST
