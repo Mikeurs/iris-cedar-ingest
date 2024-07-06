@@ -1,27 +1,23 @@
-/****** Object:  Table [iris_import].[ISSUE_AND_ACTIONS]    Script Date: 5/16/2024 11:36:57 PM ******/
-SET ANSI_''S ON
-GO
-
 SET QUOTED_IDENTIFIER ON
 GO
 
 CREATE TABLE [iris_import].[STUDY_REGION_LIST_ENROLLED]
 (
-   PROTOCOL_NUM  [nvarchar](4000) '',
-   Ratio_A1217 [float] '',	
-   Ratio_A317_mono [float] '',		
-   Ratio_A317_combo [float] '',	
-   Ratio_3111_Mono [float] '',	
-   Ratio_3111 [float] '',	
-   Ratio_11417 [float] '',	
-   Ratio_15025 [float] '',		
-   Ratio_16673 [float] '',		
-   Ratio_283 [float] '',	
-   Ratio_290 [float] '',	
-   Ratio_3245 [float] '',
-   Ratio24714 [float] '',	
-   [ETL_BY] [nvarchar](4000) '',
-   [ETL_AT] [datetime] ''
+   PROTOCOL_NUM  [nvarchar](4000) ,
+   Ratio_A1217 [float],	
+   Ratio_A317_mono [float] ,		
+   Ratio_A317_combo [float] ,	
+   Ratio_3111_Mono [float] ,	
+   Ratio_3111 [float] ,	
+   Ratio_11417 [float] ,	
+   Ratio_15025 [float] ,		
+   Ratio_16673 [float] ,		
+   Ratio_283 [float] ,	
+   Ratio_290 [float] ,	
+   Ratio_3245 [float] ,
+   Ratio24714 [float] ,	
+   [ETL_BY] [nvarchar](4000) ,
+   [ETL_AT] [datetime] 
 )
 WITH
 (
@@ -30,9 +26,6 @@ WITH
 )
 GO
 
-
-
-UPDATE  [iris_import].[STUDY_REGION_LIST_ENROLLED] set ETL_BY = 'etl.user', ETL_AT = CURRENT_TIMESTAMP
 
 
 
@@ -212,3 +205,6 @@ INSERT INTO [iris_import].[STUDY_REGION_LIST_ENROLLED] VALUES('BGB-A317-207','',
 INSERT INTO [iris_import].[STUDY_REGION_LIST_ENROLLED] VALUES('BGB-A317-ZW25-101','','','','','','','','','','','','','','');
 INSERT INTO [iris_import].[STUDY_REGION_LIST_ENROLLED] VALUES('BGB-3111-220','','','','','','','','','','','','','','');
 INSERT INTO [iris_import].[STUDY_REGION_LIST_ENROLLED] VALUES('ZWI-ZW25-203','','','','','','','','','','','','','','');
+
+
+UPDATE  [iris_import].[STUDY_REGION_LIST_ENROLLED] set ETL_BY = 'etl.user', ETL_AT = CURRENT_TIMESTAMP
