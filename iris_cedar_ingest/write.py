@@ -63,10 +63,10 @@ def write(
     # removing the need to quote text fields.
     # The LF characters will be replaced back in the destination table after the import.
     df[df.select_dtypes("object").columns] = df[df.select_dtypes("object").columns].map(
-        lambda x: re.sub("\r\n", "\n", x) if isinstance(x,str) else x, na_action="ignore"
+        lambda x: re.sub("\r\n", "\n", x) if isinstance(x,str) else pass, na_action="ignore"
     )
     df[df.select_dtypes("object").columns] = df[df.select_dtypes("object").columns].map(
-        lambda x: re.sub("\n", "\r", x) if isinstance(x,str) else x, na_action="ignore"
+        lambda x: re.sub("\n", "\r", x) if isinstance(x,str) else pass, na_action="ignore"
     )
     # Remove any use of the delimiter and quote characters (ASCII 29 and 30) in text fields
     # These control characters should not be used but if they are then remove them
