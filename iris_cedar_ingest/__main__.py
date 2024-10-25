@@ -10,7 +10,7 @@ from iris_cedar_ingest import si_logging
 from iris_cedar_ingest.orchestrator import orchestrate
 
 logger = logging.getLogger("main")
-VERSION = "1.0.1"
+VERSION = "1.0.2"
 
 
 def main() -> None:
