@@ -72,7 +72,7 @@ def write(
     # These control characters should not be used but if they are then remove them
     # In most circumstances these characters don't render, so it should make no difference
     df[df.select_dtypes("object").columns] = df[df.select_dtypes("object").columns].map(
-        lambda x: re.sub("[" + chr(29) + chr(30) + "]", "", x), na_action="ignore"
+        lambda x: re.sub("[" + chr(29) + chr(30) + "]", "", x) if isinstance(x,str) else x, na_action="ignore"
     )
     creds = SqlCreds(
         server=db["host"],
