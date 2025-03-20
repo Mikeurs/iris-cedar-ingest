@@ -52,4 +52,4 @@ LEFT JOIN USER_S ur on lsx.APPROVER_ID=ur.ROW_ID
 LEFT JOIN USER_S rev_ur on lsx.REVIEWER_ID =rev_ur.ROW_ID
 LEFT JOIN USER_S cr_ur on v.created_by =cr_ur.ROW_ID
 LEFT JOIN CTMS_CDA.V_S_EVT_ACT_x x ON x.PAR_ROW_ID = v.ROW_ID 
-WHERE v.SUBTYPE_CD = 'Site Visit';
+WHERE v.SUBTYPE_CD = 'Site Visit'
