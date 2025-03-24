@@ -1,40 +1,56 @@
-SELECT DISTINCT 		 
-    0 AS S_0,
-	T139753.assgined_to                   AS ASSGINED_TO,
-	T139753.confirmation_letter_sent_dt   AS CONFIRMATION_LETTER_SENT_DATE,
-	T139753.days_on_site                  AS DAYS_ON_SITE,
-	T139753.first_submission_dt           AS FIRST_SUBMISSION_DATE,
-	T139753.followup_letter_sent_dt       AS FOLLOW_UP_LETTER_SENT_DATE,
-	T139753.rejection_counter             AS REJECTION_COUNTER,
-	T139753.site_visit_approver           AS SITE_VISIT_APPROVER,
-	T139753.site_visit_cmplt_dt           AS SITE_VISIT_COMPLETED_DATE,
-	T139753.site_visit_name               AS SITE_VISIT_NAME,
-	T139703.site_visit_report_aprvd_dt    AS SITE_VISIT_REPORT_APPROVED_DATE,
-	T139703.site_visit_report_cmplt_dt    AS SITE_VISIT_REPORT_COMPLETED_DATE,
-	T139703.site_visit_report_revwd_dt    AS SITE_VISIT_REPORT_REVIEWED_DATE,
-	T139753.site_visit_report_status_code AS SITE_VISIT_REPORT_STATUS,
-	T139753.site_visit_reviewer           AS SITE_VISIT_REVIEWER,
-	T139753.site_visit_start_dt           AS SITE_VISIT_START_DATE,
-	T139753.site_visit_status_code        AS SITE_VISIT_STATUS,
-	T139753.site_visit_type_code          AS SITE_VISIT_TYPE,
-	T5105.flex_attrib_1_char              AS EDC_SITE_NO,
-	T5105.study_site_principal_inv_name   AS PRINCIPAL_INVESTIGATOR,
-	T223951.region_name                     AS REGION_NAME,
-	T223951.site_name                       AS SITE_NAME,
-	T223951.study_name                      AS STUDY,
-	T223951.study_site_identification       AS STUDY_SITE_ID__,
-	T139753.create_by                     AS CREATE_BY,
-	'etl.user' AS ETL_BY,
-	SYSDATE AS ETL_AT
-FROM        (
-          V_W_RXI_STUDY_SITE_D T223951 /* Dim_W_RXI_STUDY_SITE_D_For Site_Visit */  
-		  inner join V_W_RXI_SITE_VISIT_D T139753 /* Dim_W_RXI_SITE_VISIT_D */  On T139753.STUDY_SITE_INTEGRATION_ID = T223951.INTEGRATION_ID) 
-		  left outer join (
-          (V_W_RXI_STUDY_SITE_D T5105 /* Dim_W_RXI_STUDY_SITE_D */  
-			inner join V_W_HS_STUDY_SITE_ACCESS_SEC T124889 /* Dim_W_HS_STUDY_SITE_ACCESS_SEC */  On T5105.ROW_WID = T124889.STUDY_SITE_WID) 
-			inner join V_W_RXI_SITE_VISIT_F T139703 /* Fact_W_RXI_SITE_VISIT_F */  On T5105.ROW_WID = T139703.STUDY_SITE_WID and T124889.STUDY_SITE_WID = T139703.STUDY_SITE_WID) On T139703.SITE_VISIT_WID = T139753.ROW_WID
-WHERE  ( T139753.delete_flg = 'N'
-          AND Nvl(T5105.delete_flg, 'N') = 'N'
-          AND Nvl(T5105.merge_flag, 'N') = 'N'
-          AND Nvl(T124889.application_user_wid, 0) = 0
-          AND Nvl(T139703.delete_flg, 'N') = 'N' )
+WITH USER_S AS (
+SELECT ROW_ID, LOGIN
+FROM CTMS_CDA.V_S_USER
+)
+SELECT 
+	  v.row_id AS SITE_VISIT_ROW_ID
+	  ,v.CL_PTCL_ST_ID AS site_row_id
+	  ,st.cl_ptcl_id  AS study_row_id
+	  ,st.PTCL_RGN_ID AS region_row_id
+	  ,0 AS S_0
+	  ,v.OWNER_LOGIN AS ASSGINED_TO
+	  ,v.X_HSGBU_CL_SENT_DT AS CONFIRMATION_LETTER_SENT_DATE
+	  ,x.ATTRIB_16 AS DAYS_ON_SITE
+	  ,v.X_HSGBU_FIRST_SUB_DT AS FIRST_SUBMISSION_DATE
+	  ,v.X_HSGBU_FUL_SENT_DT AS FOLLOW_UP_LETTER_SENT_DATE
+	  ,x.ATTRIB_17 AS REJECTION_COUNTER
+	  ,ur.LOGIN AS SITE_VISIT_APPROVER
+	  ,v.TODO_ACTL_END_DT AS SITE_VISIT_COMPLETED_DATE
+	  ,v.NAME AS SITE_VISIT_NAME
+	  ,lsx.APPROVED_TS AS SITE_VISIT_REPORT_APPROVED_DATE
+	  ,v.APPT_END_DT AS SITE_VISIT_REPORT_COMPLETED_DATE
+	  ,lsx.reviewed_ts AS SITE_VISIT_REPORT_REVIEWED_DATE
+	  ,v.SRA_STAT_CD AS SITE_VISIT_REPORT_STATUS
+	  ,rev_ur.LOGIN  AS SITE_VISIT_REVIEWER
+	  ,v.APPT_START_DT AS SITE_VISIT_START_DATE
+	  ,v.EVT_STAT_CD AS SITE_VISIT_STATUS
+	  ,v.TODO_CD AS SITE_VISIT_TYPE
+	  ,st.X_HSGBU_EDC_SITE_NUM AS EDC_SITE_NO
+	  ,c.LAST_NAME || ', ' || c.FST_NAME AS PRINCIPAL_INVESTIGATOR
+	  ,rgn.REGION_CD AS REGION_NAME
+	  ,sorg.name AS SITE_NAME
+	  ,stdy.PTCL_NUM AS STUDY
+	  ,st.SITE_NUM AS STUDY_SITE_ID__
+	  ,cr_ur.LOGIN AS CREATE_BY
+	  ,v.TODO_PLAN_END_DT AS SITE_VISIT_PLAN_END_DATE
+	  ,v.TODO_PLAN_START_DT AS SITE_VISIT_PLAN_START_DATE
+	  ,lsx.ACTIVE_TRIP_RPT_ID AS ACTIVE_SITE_VISIT_ROW_ID
+	  ,CASE WHEN lsx.ACTIVE_TRIP_RPT_ID IS NULL THEN 1 ELSE 0 END AS ACTIVE_SITE_VISIT
+	  ,v.COMMENTS_LONG AS SITE_VISIT_COMMENTS
+	  ,lsx.REVIEW_COMMENTS AS SITE_VISIT_REVIEWER_COMMENTS
+	  ,v.CREATED AS CREATED_DATE
+	  ,v.LAST_UPD AS UPDATE_DATE
+	  ,'etl.user' AS ETL_BY
+	  , SYSDATE AS ETL_AT
+FROM CTMS_CDA.V_S_EVT_ACT v
+INNER JOIN CTMS_CDA.V_S_PTCL_SITE_LS st ON st.row_id = v.CL_PTCL_ST_ID
+LEFT JOIN ctms_cda.V_S_CONTACT c on c.par_row_id = st.pr_inves_con_id
+LEFT JOIN ctms_cda.v_s_org_ext sorg on sorg.par_row_id = st.site_org_id
+LEFT JOIN (SELECT * FROM CTMS_CDA.v_s_cl_ptcl_ls st WHERE PAR_PTCL_ID IS NULL) stdy ON stdy.row_id = st.cl_ptcl_id 
+LEFT JOIN (SELECT * FROM CTMS_CDA.v_s_cl_ptcl_ls st WHERE PAR_PTCL_ID IS NOT NULL) rgn ON rgn.row_id = st.PTCL_RGN_ID
+LEFT JOIN CTMS_CDA.V_S_EVT_ACT_LSX lsx ON lsx.PAR_ROW_ID = v.row_id
+LEFT JOIN USER_S ur on lsx.APPROVER_ID=ur.ROW_ID
+LEFT JOIN USER_S rev_ur on lsx.REVIEWER_ID =rev_ur.ROW_ID
+LEFT JOIN USER_S cr_ur on v.created_by =cr_ur.ROW_ID
+LEFT JOIN CTMS_CDA.V_S_EVT_ACT_x x ON x.PAR_ROW_ID = v.ROW_ID 
+WHERE v.SUBTYPE_CD = 'Site Visit'
