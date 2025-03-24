@@ -5,6 +5,7 @@ CREATE TABLE [iris_import].[SITE_VISIT]
 	[SITE_ROW_ID] [nvarchar](4000) NULL,
 	[STUDY_ROW_ID] [nvarchar](4000) NULL,
 	[REGION_ROW_ID] [nvarchar](4000) NULL,
+	[S_0] [bigint] NULL,
 	[ASSGINED_TO] [nvarchar](4000) NULL,
 	[CONFIRMATION_LETTER_SENT_DATE] [datetime] NULL,
 	[DAYS_ON_SITE] [float] NULL,
