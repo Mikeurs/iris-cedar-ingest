@@ -25,7 +25,8 @@ CREATE TABLE [iris_import].[ISSUE_AND_ACTIONS] (
 	[CURRENT_UPDATES] [nvarchar](4000) NULL, 
 	[DUPLICATE] [nvarchar](4000) NULL, 
 	[MANAGER_OR_DIRECTOR_COMMENTS] [nvarchar](4000) NULL, 
-	[ROOT_CAUSE] [nvarchar](4000) NULL, 
+	[ROOT_CAUSE] [nvarchar](4000) NULL,
+	[ISSUE_LEVEL] [nvarchar](4000) NULL, 
 	[ETL_BY] [nvarchar](4000) NULL, 
 	[ETL_AT] DATETIME NULL
 )
