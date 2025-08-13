@@ -76,6 +76,10 @@ workbench:
     target_table: SITE_CONTACTS
     target_schema: iris_import
     active: true
+  - file: queries/SITE_SUBMISSIONS.sql
+    target_table: SITE_SUBMISSIONS
+    target_schema: iris_import
+    active: true
 dev:
   log_dir: /mnt/usrfiles/bgcrh/support/dsdi_test/iris-cedar-ingest/logs
   fernet_key: /.fernet_key
@@ -152,6 +156,10 @@ dev:
     active: true
   - file: queries/SITE_CONTACTS.sql
     target_table: SITE_CONTACTS
+    target_schema: iris_import
+    active: true
+  - file: queries/SITE_SUBMISSIONS.sql
+    target_table: SITE_SUBMISSIONS
     target_schema: iris_import
     active: true
 test:
@@ -232,6 +240,10 @@ test:
     target_table: SITE_CONTACTS
     target_schema: iris_import
     active: true
+  - file: queries/SITE_SUBMISSIONS.sql
+    target_table: SITE_SUBMISSIONS
+    target_schema: iris_import
+    active: true
 prod:
   log_dir: /mnt/usrfiles/bgcrh/support/RAdmin/DATA_EXECUTION_LOGS/IRIS_CEDAR_INGEST
   fernet_key: /.fernet_key
@@ -308,5 +320,9 @@ prod:
     active: true
   - file: queries/SITE_CONTACTS.sql
     target_table: SITE_CONTACTS
+    target_schema: iris_import
+    active: true
+  - file: queries/SITE_SUBMISSIONS.sql
+    target_table: SITE_SUBMISSIONS
     target_schema: iris_import
     active: true
