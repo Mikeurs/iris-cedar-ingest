@@ -24,6 +24,7 @@ CURRENT_UPDATES	,
 DUPLICATE	,
 MANAGER_OR_DIRECTOR_COMMENTS	,
 ROOT_CAUSE	,
+ISSUE_LEVEL ,
 'etl.user' AS ETL_BY,
 SYSDATE AS ETL_AT
 from (SELECT ptcl.ptcl_num                AS study,
