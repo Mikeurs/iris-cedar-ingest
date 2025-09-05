@@ -243,7 +243,7 @@ test:
   - file: queries/SITE_SUBMISSIONS.sql
     target_table: SITE_SUBMISSIONS
     target_schema: iris_import
-    active: true
+    active: false
 prod:
   log_dir: /mnt/usrfiles/bgcrh/support/RAdmin/DATA_EXECUTION_LOGS/IRIS_CEDAR_INGEST
   fernet_key: /.fernet_key
@@ -325,4 +325,4 @@ prod:
   - file: queries/SITE_SUBMISSIONS.sql
     target_table: SITE_SUBMISSIONS
     target_schema: iris_import
-    active: true
+    active: false
