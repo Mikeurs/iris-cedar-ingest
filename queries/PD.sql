@@ -47,6 +47,8 @@ RATIONALE_FOR_CHANGE_IN_CLASSIFICATION_OR_CATEGORY	,
 IPD_ESCALATION_DATE ,
 MM_REVIEW_COMPLETE_DATE , 
 PROGRAMMED_PD ,
+PD_CORE_TEAM_REVIEW_DATE,
+PD_CORE_TEAM_REVIEW_COMMENTS,
 'etl.user' AS ETL_BY,
 SYSDATE AS ETL_AT
 from 
@@ -108,7 +110,9 @@ from
        Rationale_for_Change_in_Classification_or_Category,
        s_evt_act.CEM_PLAN_START_DT AS IPD_Escalation_Date,
        s_evt_act.CEM_PLAN_END_DT AS MM_Review_Complete_Date, 
-       s_evt_act.ASSESS_1 AS Programmed_PD
+       s_evt_act.ASSESS_1 AS Programmed_PD,
+       s_evt_act.todo_due_dt AS PD_CORE_TEAM_REVIEW_DATE,
+       s_evt_act.x_hsgbu_comments_5 as PD_CORE_TEAM_REVIEW_COMMENTS
 FROM   CTMS_CDA.V_s_evt_act s_evt_act,
        CTMS_CDA.V_s_evt_act_x s_evt_act_x,
        CTMS_CDA.V_s_ptcl_site_ls s_ptcl_site_ls,
