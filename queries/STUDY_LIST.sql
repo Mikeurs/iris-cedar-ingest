@@ -26,11 +26,11 @@ pgl.PROG_MCHNSM_CD AS PORTFOLIO,
 st.X_HSGBU_FIH AS FIH,
 'etl.user' AS etl_by,
 sysdate AS etl_at
-FROM CTMS_CDA.v_s_cl_ptcl_ls st
-LEFT JOIN CTMS_CDA.v_s_prod_int pgd on pgd.row_id = st.prdint_id 
-LEFT JOIN CTMS_CDA.v_s_cl_pgm_App_ls pga on pga.row_id = st.pgm_appln_id
+FROM s_cl_ptcl_ls st
+LEFT JOIN s_prod_int pgd on pgd.row_id = st.prdint_id 
+LEFT JOIN s_cl_pgm_App_ls pga on pga.row_id = st.pgm_appln_id
 LEFT JOIN IND_VAL va on va.val = pga.Indicator_cd
-LEFT JOIN CTMS_CDA.v_s_cl_pgm_ls pgl on pgl.row_Id = st.CL_PGM_ID
+LEFT JOIN s_cl_pgm_ls pgl on pgl.row_Id = st.CL_PGM_ID
 WHERE PAR_PTCL_ID IS NULL
 ORDER BY 1     
     

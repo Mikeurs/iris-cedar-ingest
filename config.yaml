@@ -80,6 +80,10 @@ workbench:
     target_table: SITE_SUBMISSIONS
     target_schema: iris_import
     active: true
+  - file: queries/COMPLIANCE_ISSUES.sql
+    target_table: COMPLIANCE_ISSUES
+    target_schema: SITE
+    active: true
 dev:
   log_dir: /mnt/usrfiles/bgcrh/support/dsdi_test/iris-cedar-ingest/logs
   fernet_key: /.fernet_key

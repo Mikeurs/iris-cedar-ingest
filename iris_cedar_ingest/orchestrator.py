@@ -29,7 +29,7 @@ def orchestrate(config: dict, secrets: dict) -> None:
 
     # Connect to CEDAR database
     cedar = OracleDatabase(secrets["cedar_connection"])
-    cedar.execute("BEGIN APPS.INIT_GVA('CTMS_CDA'  ,'', 'NA/Dummy'); END;")
+    cedar.execute("BEGIN APPS.INIT_GVA('CTMS','', 'NA/Dummy'); END;")
 
     # Connect to Synapse database
     synapse = PyodbcDatabase(secrets["synapse_conn_str"])
@@ -54,6 +54,7 @@ def orchestrate(config: dict, secrets: dict) -> None:
                     f"No data returned from CEDAR query {query['target_table']}"
                 )
             update_control(synapse, query["target_table"], False)
+            logger.info(f"Column types {df.dtypes}")
             write(df, synapse, secrets["synapse"], query, query_status)
             update_control(synapse, query["target_table"], True)
         except Exception as e:
