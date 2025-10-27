@@ -195,30 +195,30 @@ dev:
     target_table: SITE_CONTACTS
     target_schema: iris_import
     active: true
-    - file: queries/REGION_SUBMISSIONS.sql
-      target_table: REGION_SUBMISSIONS
-      target_schema: iris_import
-      active: true
-    - file: queries/SITE_SUBMISSIONS.sql
-      target_table: SITE_SUBMISSIONS
-      target_schema: iris_import
-      active: true
-    - file: queries/REGION_DOCUMENT_TRACKING.sql
-      target_table: REGION_DOCUMENT_TRACKING
-      target_schema: iris_import
-      active: true
-    - file: queries/SITE_DOCUMENT_TRACKING.sql
-      target_table: SITE_DOCUMENT_TRACKING
-      target_schema: iris_import
-      active: true
-    - file: queries/SITE_ICD.sql
-      target_table: SITE_ICD
-      target_schema: iris_import
-      active: true
-    - file: queries/COMPLIANCE_ISSUES.sql
-      target_table: COMPLIANCE_ISSUES
-      target_schema: SITE
-      active: true
+  - file: queries/REGION_SUBMISSIONS.sql
+    target_table: REGION_SUBMISSIONS
+    target_schema: iris_import
+    active: true
+  - file: queries/SITE_SUBMISSIONS.sql
+    target_table: SITE_SUBMISSIONS
+    target_schema: iris_import
+    active: true
+  - file: queries/REGION_DOCUMENT_TRACKING.sql
+    target_table: REGION_DOCUMENT_TRACKING
+    target_schema: iris_import
+    active: true
+  - file: queries/SITE_DOCUMENT_TRACKING.sql
+    target_table: SITE_DOCUMENT_TRACKING
+    target_schema: iris_import
+    active: true
+  - file: queries/SITE_ICD.sql
+    target_table: SITE_ICD
+    target_schema: iris_import
+    active: true
+  - file: queries/COMPLIANCE_ISSUES.sql
+    target_table: COMPLIANCE_ISSUES
+    target_schema: SITE
+    active: true
 test:
   log_dir: /mnt/usrfiles/bgcrh/support/dsdi_test/iris-cedar-ingest/logs
   fernet_key: /.fernet_key
@@ -297,30 +297,30 @@ test:
     target_table: SITE_CONTACTS
     target_schema: iris_import
     active: true
-    - file: queries/REGION_SUBMISSIONS.sql
-      target_table: REGION_SUBMISSIONS
-      target_schema: iris_import
-      active: true
-    - file: queries/SITE_SUBMISSIONS.sql
-      target_table: SITE_SUBMISSIONS
-      target_schema: iris_import
-      active: true
-    - file: queries/REGION_DOCUMENT_TRACKING.sql
-      target_table: REGION_DOCUMENT_TRACKING
-      target_schema: iris_import
-      active: true
-    - file: queries/SITE_DOCUMENT_TRACKING.sql
-      target_table: SITE_DOCUMENT_TRACKING
-      target_schema: iris_import
-      active: true
-    - file: queries/SITE_ICD.sql
-      target_table: SITE_ICD
-      target_schema: iris_import
-      active: true
-    - file: queries/COMPLIANCE_ISSUES.sql
-      target_table: COMPLIANCE_ISSUES
-      target_schema: SITE
-      active: true
+  - file: queries/REGION_SUBMISSIONS.sql
+    target_table: REGION_SUBMISSIONS
+    target_schema: iris_import
+    active: true
+  - file: queries/SITE_SUBMISSIONS.sql
+    target_table: SITE_SUBMISSIONS
+    target_schema: iris_import
+    active: true
+  - file: queries/REGION_DOCUMENT_TRACKING.sql
+    target_table: REGION_DOCUMENT_TRACKING
+    target_schema: iris_import
+    active: true
+  - file: queries/SITE_DOCUMENT_TRACKING.sql
+    target_table: SITE_DOCUMENT_TRACKING
+    target_schema: iris_import
+    active: true
+  - file: queries/SITE_ICD.sql
+    target_table: SITE_ICD
+    target_schema: iris_import
+    active: true
+  - file: queries/COMPLIANCE_ISSUES.sql
+    target_table: COMPLIANCE_ISSUES
+    target_schema: SITE
+    active: true
 prod:
   log_dir: /mnt/usrfiles/bgcrh/support/RAdmin/DATA_EXECUTION_LOGS/IRIS_CEDAR_INGEST
   fernet_key: /.fernet_key
@@ -399,27 +399,27 @@ prod:
     target_table: SITE_CONTACTS
     target_schema: iris_import
     active: true
-    - file: queries/REGION_SUBMISSIONS.sql
-      target_table: REGION_SUBMISSIONS
-      target_schema: iris_import
-      active: true
-    - file: queries/SITE_SUBMISSIONS.sql
-      target_table: SITE_SUBMISSIONS
-      target_schema: iris_import
-      active: true
-    - file: queries/REGION_DOCUMENT_TRACKING.sql
-      target_table: REGION_DOCUMENT_TRACKING
-      target_schema: iris_import
-      active: true
-    - file: queries/SITE_DOCUMENT_TRACKING.sql
-      target_table: SITE_DOCUMENT_TRACKING
-      target_schema: iris_import
-      active: true
-    - file: queries/SITE_ICD.sql
-      target_table: SITE_ICD
-      target_schema: iris_import
-      active: true
-    - file: queries/COMPLIANCE_ISSUES.sql
-      target_table: COMPLIANCE_ISSUES
-      target_schema: SITE
-      active: true
+  - file: queries/REGION_SUBMISSIONS.sql
+    target_table: REGION_SUBMISSIONS
+    target_schema: iris_import
+    active: true
+  - file: queries/SITE_SUBMISSIONS.sql
+    target_table: SITE_SUBMISSIONS
+    target_schema: iris_import
+    active: true
+  - file: queries/REGION_DOCUMENT_TRACKING.sql
+    target_table: REGION_DOCUMENT_TRACKING
+    target_schema: iris_import
+    active: true
+  - file: queries/SITE_DOCUMENT_TRACKING.sql
+    target_table: SITE_DOCUMENT_TRACKING
+    target_schema: iris_import
+    active: true
+  - file: queries/SITE_ICD.sql
+    target_table: SITE_ICD
+    target_schema: iris_import
+    active: true
+  - file: queries/COMPLIANCE_ISSUES.sql
+    target_table: COMPLIANCE_ISSUES
+    target_schema: SITE
+    active: true
