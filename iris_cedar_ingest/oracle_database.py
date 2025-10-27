@@ -15,6 +15,7 @@ class OracleDatabase:
 
     def __init__(self, connect_args: dict):
         self.logger = logging.getLogger(self.__class__.__name__)
+        oracledb.defaults.fetch_lobs = False
         oracledb.init_oracle_client(driver_name="Oracle")
         # Set tuning parameters
         oracledb.defaults.prefetchrows = int(

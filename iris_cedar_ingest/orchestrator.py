@@ -3,13 +3,14 @@
 import logging
 import getpass
 import datetime
+from typing import Union
 from iris_cedar_ingest.oracle_database import OracleDatabase
 from iris_cedar_ingest.pyodbc_database import PyodbcDatabase
+from iris_cedar_ingest.postgres_database import PsycopgDatabase
 from iris_cedar_ingest.status import Status
 from iris_cedar_ingest.write import write
 
 logger = logging.getLogger("orchestrator")
-
 
 def orchestrate(config: dict, secrets: dict) -> None:
     """Orchestrate the ingestion process
@@ -18,57 +19,74 @@ def orchestrate(config: dict, secrets: dict) -> None:
         config (dict): Config data to use for this run
         secrets (dict): Secrets/credentials
     """
-    queries = [x for x in config["queries"] if x["active"]]
-
-    logger.info(
-        f"Ingestion Orchestrator started. Config has {len(queries)} active queries."
-    )
-
     # Connect to status database
     Status.connect("iris_cedar_ingest", secrets["status_connection_str"])
-
-    # Connect to CEDAR database
-    cedar = OracleDatabase(secrets["cedar_connection"])
-    cedar.execute("BEGIN APPS.INIT_GVA('CTMS','', 'NA/Dummy'); END;")
 
     # Connect to Synapse database
     synapse = PyodbcDatabase(secrets["synapse_conn_str"])
 
-    # Run ingestion
-    for i, query in enumerate(queries, 1):
-        query_status = Status(query["target_table"])
-        logger.info(
-            f"Beginning ingestion on query {query['target_table']} ({i} of {len(queries)})"
-        )
-        # pylint: disable=broad-exception-caught
-        # Catch any exception for the given query, log it, and move to the next
-        try:
-            with open(query["file"], "r", encoding="utf8") as f:
-                sql = f.read()
-            logger.info("Querying and fetching all data from CEDAR")
-            cedar.execute(sql)
-            df = cedar.fetchall(df=True)
-            logger.info(f"Query successful. Data has {df.shape[0]} rows.")
-            if df.shape[0] == 0:
-                raise RuntimeError(
-                    f"No data returned from CEDAR query {query['target_table']}"
-                )
-            update_control(synapse, query["target_table"], False)
-            logger.info(f"Column types {df.dtypes}")
-            write(df, synapse, secrets["synapse"], query, query_status)
-            update_control(synapse, query["target_table"], True)
-        except Exception as e:
-            logger.exception(e)
-            logger.warning(f"Ingestion failed for query {query['target_table']}.")
-            query_status.error(repr(e))
+    for source_name, query_list in config["queries"].items():
+        queries = [x for x in query_list if x["active"]]
+        if len(queries) == 0:
+            continue
+        logger.info(f"Starting ingestion for {source_name} database queries")
+        # Connect to source
+        source: Union[PsycopgDatabase, OracleDatabase]
+        if source_name == "CEDAR":
+            # Connect to CEDAR database
+            source = OracleDatabase(secrets["cedar_connection"])
+            source.execute("BEGIN APPS.INIT_GVA('CTMS_CDA','', 'NA/Dummy'); END;")
+        elif source_name == "data4actions":
+            source_db_conn_str = {
+                "host": config['data4action']["host"],
+                "port": config['data4action']["port"],
+                "dbname": config['data4action']["dbname"],
+                "user": config['data4action']["user"],
+                "password": config['data4action']["password"]    
+            }
+            #staging = PsycopgDatabase(secrets["non_sae_connection_str"])
+            source = PsycopgDatabase(source_db_conn_str)
         else:
-            logger.info(f"Ingestion complete for {query['target_table']}")
-        query_status.write()
+            raise ValueError("Unrecognized source database in config")
+
+        logger.info(
+            f"Ingestion Orchestrator started. Config has {len(queries)} active queries."
+        )
+        # Run ingestion
+        for i, query in enumerate(queries, 1):
+            query_status = Status(query["target_table"])
+            logger.info(
+                f"Beginning ingestion on query {query['target_table']} ({i} of {len(queries)})"
+            )
+            # pylint: disable=broad-exception-caught
+            # Catch any exception for the given query, log it, and move to the next
+            try:
+                with open(query["file"], "r", encoding="utf8") as f:
+                    sql = f.read()
+                logger.info("Querying and fetching all data from CEDAR")
+                source.execute(sql)
+                df = source.fetchall(df=True)
+                logger.info(f"Query successful. Data has {df.shape[0]} rows.")
+                if df.shape[0] == 0:
+                    raise RuntimeError(
+                        f"No data returned from CEDAR query {query['target_table']}"
+                    )
+                update_control(synapse, query["target_table"], False)
+                #logger.info(f"Column types {df.dtypes}")
+                write(df, synapse, secrets["synapse"], query, query_status)
+                update_control(synapse, query["target_table"], True)
+            except Exception as e:
+                logger.exception(e)
+                logger.warning(f"Ingestion failed for query {query['target_table']}.")
+                query_status.error(repr(e))
+            else:
+                logger.info(f"Ingestion complete for {query['target_table']}")
+            query_status.write()
 
     Status.write_process_status()
     Status.close()
     synapse.close()
-    cedar.close()
+    source.close()
 
 
 def update_control(synapse: PyodbcDatabase, table: str, load_status: bool):
