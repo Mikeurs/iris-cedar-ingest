@@ -92,6 +92,14 @@ workbench:
       target_table: SITE_SUBMISSIONS
       target_schema: iris_import
       active: true
+    - file: queries/REGION_SUBMISSION_DOCUMENTS.sql
+      target_table: REGION_SUBMISSION_DOCUMENTS
+      target_schema: iris_import
+      active: true
+    - file: queries/SITE_SUBMISSION_DOCUMENTS.sql
+      target_table: SITE_SUBMISSION_DOCUMENTS
+      target_schema: iris_import
+      active: true
     - file: queries/REGION_DOCUMENT_TRACKING.sql
       target_table: REGION_DOCUMENT_TRACKING
       target_schema: iris_import
@@ -209,6 +217,14 @@ dev:
       active: true
     - file: queries/SITE_SUBMISSIONS.sql
       target_table: SITE_SUBMISSIONS
+      target_schema: iris_import
+      active: true
+    - file: queries/REGION_SUBMISSION_DOCUMENTS.sql
+      target_table: REGION_SUBMISSION_DOCUMENTS
+      target_schema: iris_import
+      active: true
+    - file: queries/SITE_SUBMISSION_DOCUMENTS.sql
+      target_table: SITE_SUBMISSION_DOCUMENTS
       target_schema: iris_import
       active: true
     - file: queries/REGION_DOCUMENT_TRACKING.sql
@@ -330,6 +346,14 @@ test:
       target_table: SITE_SUBMISSIONS
       target_schema: iris_import
       active: true
+    - file: queries/REGION_SUBMISSION_DOCUMENTS.sql
+      target_table: REGION_SUBMISSION_DOCUMENTS
+      target_schema: iris_import
+      active: true
+    - file: queries/SITE_SUBMISSION_DOCUMENTS.sql
+      target_table: SITE_SUBMISSION_DOCUMENTS
+      target_schema: iris_import
+      active: true
     - file: queries/REGION_DOCUMENT_TRACKING.sql
       target_table: REGION_DOCUMENT_TRACKING
       target_schema: iris_import
@@ -447,6 +471,14 @@ prod:
       active: true
     - file: queries/SITE_SUBMISSIONS.sql
       target_table: SITE_SUBMISSIONS
+      target_schema: iris_import
+      active: true
+    - file: queries/REGION_SUBMISSION_DOCUMENTS.sql
+      target_table: REGION_SUBMISSION_DOCUMENTS
+      target_schema: iris_import
+      active: true
+    - file: queries/SITE_SUBMISSION_DOCUMENTS.sql
+      target_table: SITE_SUBMISSION_DOCUMENTS
       target_schema: iris_import
       active: true
     - file: queries/REGION_DOCUMENT_TRACKING.sql

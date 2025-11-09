@@ -72,7 +72,7 @@ def orchestrate(config: dict, secrets: dict) -> None:
                         f"No data returned from CEDAR query {query['target_table']}"
                     )
                 update_control(synapse, query["target_table"], False)
-                #logger.info(f"Column types {df.dtypes}")
+                #Write to target database
                 write(df, synapse, secrets["synapse"], query, query_status)
                 update_control(synapse, query["target_table"], True)
             except Exception as e:
