@@ -1,3 +1,5 @@
+CREATE TABLE [iris_import].[REGION_SUBMISSIONS]
+(
 	[STUDY] [nvarchar](4000) NULL,
 	[REGION] [nvarchar](4000) NULL,
 	[SITE_NUM] [nvarchar](4000) NULL,
