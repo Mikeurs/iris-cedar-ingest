@@ -261,7 +261,7 @@ test:
     host: "bg-beone-db-d-1.cijvcub5gps8.us-west-2.rds.amazonaws.com"
     dbname: "data4action"
     port: 5432
-    user: "data4action_dev_owner"
+    user: "data4action_test_owner"
     password: "data4action_pw"
     active: true
   queries:
@@ -388,7 +388,7 @@ prod:
     host: "bg-beone-db-d-1.cijvcub5gps8.us-west-2.rds.amazonaws.com"
     dbname: "data4action"
     port: 5432
-    user: "data4action_dev_owner"
+    user: "data4action_prod_owner"
     password: "data4action_pw"
     active: true
   queries:
