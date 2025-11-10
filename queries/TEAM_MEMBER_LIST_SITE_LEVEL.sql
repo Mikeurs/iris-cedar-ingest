@@ -1,45 +1,36 @@
 SELECT DISTINCT
-                0 AS S_0,
-                t5105.study_site_identification STUDY_SITE_ID__,
-                t5105.study_name               STUDY ,
-                t5105.site_name                 SITE_NAME,
-                t5105.study_site_status_code   STUDY_SITE_STATUS,
-                t5105.region_name               REGION_NAME,
-                t107602.email_addr        EMAIL,
-                t130235.effective_to_dt  as END_DATE,
-                t107602.fst_name         FIRST_NAME ,
-                t107602.last_name        LAST_NAME ,
-                t130235.team_member_role ROLE ,
-                t130235.effective_from_dt  as START_DATE,
-                CASE WHEN t130235.src_eff_to_dt IS NOT NULL THEN
-                                                CASE WHEN t130235.src_eff_from_dt <= sysdate AND 
-                                                        t130235.src_eff_to_dt >= sysdate THEN 'Y'
-                                                     ELSE 'N'  END
-                                ELSE
-                                                CASE
-                                                                WHEN t130235.src_eff_from_dt <= sysdate THEN 'Y'
-                                                                ELSE 'N'
-                                                END
-                END                             AS TEAM_MEMBER_ACTIVE,
-                t130235.team_member_comments    TEAM_MEMBER_COMMENT,
+0 S_0,
+ste.SITE_NUM STUDY_SITE_ID__,
+ptcl.PTCL_NUM STUDY,
+org.NAME SITE_NAME,
+ste.STATUS_CD STUDY_SITE_STATUS,
+rgn.REGION_CD REGION_NAME,
+con.email_addr EMAIL,
+st.END_DT END_DATE,
+con.FST_NAME FIRST_NAME,
+con.LAST_NAME LAST_NAME,
+st.ROLE_CD ROLE,
+st.START_DT START_DATE,
+CASE
+  WHEN NOT st.END_DT IS NULL THEN
+   CASE
+    WHEN st.START_DT <= sysdate
+     AND st.END_DT  >= sysdate THEN 'Y'
+     ELSE 'N'
+      END
+ ELSE
+  CASE
+    WHEN st.START_DT <= sysdate THEN 'Y'
+     ELSE 'N'
+      END
+END AS TEAM_MEMBER_ACTIVE,
+st.COMMENTS TEAM_MEMBER_COMMENT,
     'etl.user' AS ETL_BY,
     SYSDATE AS ETL_AT
-   
-        
-                
-                 
-FROM            CTMS_CDA.V_w_rxi_study_site_d T5105,
-                CTMS_CDA.V_w_rxi_study_site_team_dhl T130235,
-                CTMS_CDA.V_w_employee_d T107602
-WHERE           
-           
-t5105.row_wid = t130235.study_site_wid
-AND             t107602.row_wid = t130235.team_member_wid
-AND             t107602.delete_flg = 'N'
-AND             t107602.merge_flag = 'N'
-AND             t130235.delete_flg = 'N'
-AND             t130235.merge_flag = 'N'
-AND             Nvl(t5105.delete_flg , 'N') = 'N'
-AND             Nvl(t5105.merge_flag , 'N') = 'N'
-
-ORDER BY 2,5,1,9,8
+FROM S_ST_POS_HST_LS st
+LEFT JOIN S_POSTN psn on psn.ROW_ID = st.postn_id
+LEFT JOIN S_CONTACT con on con.ROW_ID = psn.pr_emp_id
+LEFT JOIN S_PTCL_SITE_LS ste on ste.ROW_ID = st.PTCL_SITE_ID
+LEFT JOIN S_ORG_EXT org ON ste.SITE_ORG_ID = org.PAR_ROW_ID
+INNER JOIN (SELECT * FROM s_cl_ptcl_ls WHERE PAR_PTCL_ID IS NULL) ptcl ON ptcl.ROW_ID = ste.CL_PTCL_ID 
+INNER JOIN (SELECT * FROM s_cl_ptcl_ls WHERE PAR_PTCL_ID IS NOT NULL) rgn ON rgn.ROW_ID = ste.PTCL_RGN_ID

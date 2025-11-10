@@ -3,326 +3,506 @@ workbench:
   fernet_key: ~/.fernet_key
   email_recipients:
    - dsoe_si@beigene.com
+  data4action:
+    host: "bg-beone-db-d-1.cijvcub5gps8.us-west-2.rds.amazonaws.com"
+    dbname: "data4action"
+    port: 5432
+    user: "data4action_dev_owner"
+    password: "data4action_pw"
+    active: true
   queries:
-  - file: queries/ENROLLMENT_FORECAST.sql
-    target_table: ENROLLMENT_FORECAST
-    target_schema: iris_import
-    active: true
-  - file: queries/ISSUE_AND_ACTIONS.sql
-    target_table: ISSUE_AND_ACTIONS
-    target_schema: iris_import
-    active: true
-  - file: queries/PD.sql
-    target_table: PD
-    target_schema: iris_import
-    active: true
-  - file: queries/REGION_LIST.sql
-    target_table: REGION_LIST
-    target_schema: iris_import
-    active: true
-  - file: queries/REGION_MILESTONES.sql
-    target_table: REGION_MILESTONES
-    target_schema: iris_import
-    active: true
-  - file: queries/SITE_LIST.sql
-    target_table: SITE_LIST
-    target_schema: iris_import
-    active: true
-  - file: queries/SITE_MEMBER_LIST.sql
-    target_table: SITE_MEMBER_LIST
-    target_schema: iris_import
-    active: true
-  - file: queries/SITE_MILESTONES.sql
-    target_table: SITE_MILESTONES
-    target_schema: iris_import
-    active: true
-  - file: queries/SITE_VISIT.sql
-    target_table: SITE_VISIT
-    target_schema: iris_import
-    active: true
-  - file: queries/STUDY_ACTIVITY_PLAN.sql
-    target_table: STUDY_ACTIVITY_PLAN
-    target_schema: iris_import
-    active: true
-  - file: queries/STUDY_LIST.sql
-    target_table: STUDY_LIST
-    target_schema: iris_import
-    active: true
-  - file: queries/STUDY_MILESTONES.sql
-    target_table: STUDY_MILESTONES
-    target_schema: iris_import
-    active: true
-  - file: queries/STUDY_PARAMETER_LISTING.sql
-    target_table: STUDY_PARAMETER_LISTING
-    target_schema: iris_import
-    active: true
-  - file: queries/STUDY_REGION_TEAM_MEMBERSHIP_LISTING.sql
-    target_table: STUDY_REGION_TEAM_MEMBERSHIP_LISTING
-    target_schema: iris_import
-    active: true
-  - file: queries/STUDY_TEAM_MEMBERSHIP_LISTING.sql
-    target_table: STUDY_TEAM_MEMBERSHIP_LISTING
-    target_schema: iris_import
-    active: true
-  - file: queries/SUBJECT_STATUS_BY_SITE.sql
-    target_table: SUBJECT_STATUS_BY_SITE
-    target_schema: iris_import
-    active: true
-  - file: queries/TEAM_MEMBER_LIST_SITE_LEVEL.sql
-    target_table: TEAM_MEMBER_LIST_SITE_LEVEL
-    target_schema: iris_import
-    active: true
-  - file: queries/SITE_CONTACTS.sql
-    target_table: SITE_CONTACTS
-    target_schema: iris_import
-    active: true
-  - file: queries/SITE_SUBMISSIONS.sql
-    target_table: SITE_SUBMISSIONS
-    target_schema: iris_import
-    active: true
+    CEDAR:
+    - file: queries/ENROLLMENT_FORECAST.sql
+      target_table: ENROLLMENT_FORECAST
+      target_schema: iris_import
+      active: true
+    - file: queries/ISSUE_AND_ACTIONS.sql
+      target_table: ISSUE_AND_ACTIONS
+      target_schema: iris_import
+      active: true
+    - file: queries/PD.sql
+      target_table: PD
+      target_schema: iris_import
+      active: true
+    - file: queries/REGION_LIST.sql
+      target_table: REGION_LIST
+      target_schema: iris_import
+      active: true
+    - file: queries/REGION_MILESTONES.sql
+      target_table: REGION_MILESTONES
+      target_schema: iris_import
+      active: true
+    - file: queries/SITE_LIST.sql
+      target_table: SITE_LIST
+      target_schema: iris_import
+      active: true
+    - file: queries/SITE_MEMBER_LIST.sql
+      target_table: SITE_MEMBER_LIST
+      target_schema: iris_import
+      active: true
+    - file: queries/SITE_MILESTONES.sql
+      target_table: SITE_MILESTONES
+      target_schema: iris_import
+      active: true
+    - file: queries/SITE_VISIT.sql
+      target_table: SITE_VISIT
+      target_schema: iris_import
+      active: true
+    - file: queries/STUDY_ACTIVITY_PLAN.sql
+      target_table: STUDY_ACTIVITY_PLAN
+      target_schema: iris_import
+      active: true
+    - file: queries/STUDY_LIST.sql
+      target_table: STUDY_LIST
+      target_schema: iris_import
+      active: true
+    - file: queries/STUDY_MILESTONES.sql
+      target_table: STUDY_MILESTONES
+      target_schema: iris_import
+      active: true
+    - file: queries/STUDY_PARAMETER_LISTING.sql
+      target_table: STUDY_PARAMETER_LISTING
+      target_schema: iris_import
+      active: true
+    - file: queries/STUDY_REGION_TEAM_MEMBERSHIP_LISTING.sql
+      target_table: STUDY_REGION_TEAM_MEMBERSHIP_LISTING
+      target_schema: iris_import
+      active: true
+    - file: queries/STUDY_TEAM_MEMBERSHIP_LISTING.sql
+      target_table: STUDY_TEAM_MEMBERSHIP_LISTING
+      target_schema: iris_import
+      active: true
+    - file: queries/SUBJECT_STATUS_BY_SITE.sql
+      target_table: SUBJECT_STATUS_BY_SITE
+      target_schema: iris_import
+      active: true
+    - file: queries/TEAM_MEMBER_LIST_SITE_LEVEL.sql
+      target_table: TEAM_MEMBER_LIST_SITE_LEVEL
+      target_schema: iris_import
+      active: true
+    - file: queries/SITE_CONTACTS.sql
+      target_table: SITE_CONTACTS
+      target_schema: iris_import
+      active: true
+    - file: queries/REGION_SUBMISSIONS.sql
+      target_table: REGION_SUBMISSIONS
+      target_schema: iris_import
+      active: true
+    - file: queries/SITE_SUBMISSIONS.sql
+      target_table: SITE_SUBMISSIONS
+      target_schema: iris_import
+      active: true
+    - file: queries/REGION_SUBMISSION_DOCUMENTS.sql
+      target_table: REGION_SUBMISSION_DOCUMENTS
+      target_schema: iris_import
+      active: true
+    - file: queries/SITE_SUBMISSION_DOCUMENTS.sql
+      target_table: SITE_SUBMISSION_DOCUMENTS
+      target_schema: iris_import
+      active: true
+    - file: queries/REGION_DOCUMENT_TRACKING.sql
+      target_table: REGION_DOCUMENT_TRACKING
+      target_schema: iris_import
+      active: true
+    - file: queries/SITE_DOCUMENT_TRACKING.sql
+      target_table: SITE_DOCUMENT_TRACKING
+      target_schema: iris_import
+      active: true
+    - file: queries/SITE_ICD.sql
+      target_table: SITE_ICD
+      target_schema: iris_import
+      active: true
+    - file: queries/COMPLIANCE_ISSUES.sql
+      target_table: COMPLIANCE_ISSUES
+      target_schema: SITE
+      active: true
+    data4actions:
+    - file: queries/data4action_site_visit.sql
+      target_table: d4a_site_visit
+      target_schema: iris_import
+      active: true
+    - file: queries/data4action_site_visit_report.sql
+      target_table: d4a_site_visit_report
+      target_schema: iris_import
+      active: true
 dev:
   log_dir: /mnt/usrfiles/bgcrh/support/dsdi_test/iris-cedar-ingest/logs
   fernet_key: /.fernet_key
   email_recipients:
    - dsoe_si@beigene.com
+  data4action:
+    host: "bg-beone-db-d-1.cijvcub5gps8.us-west-2.rds.amazonaws.com"
+    dbname: "data4action"
+    port: 5432
+    user: "data4action_dev_owner"
+    password: "data4action_pw"
+    active: true
   queries:
-  - file: queries/ENROLLMENT_FORECAST.sql
-    target_table: ENROLLMENT_FORECAST
-    target_schema: iris_import
-    active: true
-  - file: queries/ISSUE_AND_ACTIONS.sql
-    target_table: ISSUE_AND_ACTIONS
-    target_schema: iris_import
-    active: true
-  - file: queries/PD.sql
-    target_table: PD
-    target_schema: iris_import
-    active: true
-  - file: queries/REGION_LIST.sql
-    target_table: REGION_LIST
-    target_schema: iris_import
-    active: true
-  - file: queries/REGION_MILESTONES.sql
-    target_table: REGION_MILESTONES
-    target_schema: iris_import
-    active: true
-  - file: queries/SITE_LIST.sql
-    target_table: SITE_LIST
-    target_schema: iris_import
-    active: true
-  - file: queries/SITE_MEMBER_LIST.sql
-    target_table: SITE_MEMBER_LIST
-    target_schema: iris_import
-    active: true
-  - file: queries/SITE_MILESTONES.sql
-    target_table: SITE_MILESTONES
-    target_schema: iris_import
-    active: true
-  - file: queries/SITE_VISIT.sql
-    target_table: SITE_VISIT
-    target_schema: iris_import
-    active: true
-  - file: queries/STUDY_ACTIVITY_PLAN.sql
-    target_table: STUDY_ACTIVITY_PLAN
-    target_schema: iris_import
-    active: true
-  - file: queries/STUDY_LIST.sql
-    target_table: STUDY_LIST
-    target_schema: iris_import
-    active: true
-  - file: queries/STUDY_MILESTONES.sql
-    target_table: STUDY_MILESTONES
-    target_schema: iris_import
-    active: true
-  - file: queries/STUDY_PARAMETER_LISTING.sql
-    target_table: STUDY_PARAMETER_LISTING
-    target_schema: iris_import
-    active: true
-  - file: queries/STUDY_REGION_TEAM_MEMBERSHIP_LISTING.sql
-    target_table: STUDY_REGION_TEAM_MEMBERSHIP_LISTING
-    target_schema: iris_import
-    active: true
-  - file: queries/STUDY_TEAM_MEMBERSHIP_LISTING.sql
-    target_table: STUDY_TEAM_MEMBERSHIP_LISTING
-    target_schema: iris_import
-    active: true
-  - file: queries/SUBJECT_STATUS_BY_SITE.sql
-    target_table: SUBJECT_STATUS_BY_SITE
-    target_schema: iris_import
-    active: true
-  - file: queries/TEAM_MEMBER_LIST_SITE_LEVEL.sql
-    target_table: TEAM_MEMBER_LIST_SITE_LEVEL
-    target_schema: iris_import
-    active: true
-  - file: queries/SITE_CONTACTS.sql
-    target_table: SITE_CONTACTS
-    target_schema: iris_import
-    active: true
-  - file: queries/SITE_SUBMISSIONS.sql
-    target_table: SITE_SUBMISSIONS
-    target_schema: iris_import
-    active: true
+    CEDAR:
+    - file: queries/ENROLLMENT_FORECAST.sql
+      target_table: ENROLLMENT_FORECAST
+      target_schema: iris_import
+      active: true
+    - file: queries/ISSUE_AND_ACTIONS.sql
+      target_table: ISSUE_AND_ACTIONS
+      target_schema: iris_import
+      active: true
+    - file: queries/PD.sql
+      target_table: PD
+      target_schema: iris_import
+      active: true
+    - file: queries/REGION_LIST.sql
+      target_table: REGION_LIST
+      target_schema: iris_import
+      active: true
+    - file: queries/REGION_MILESTONES.sql
+      target_table: REGION_MILESTONES
+      target_schema: iris_import
+      active: true
+    - file: queries/SITE_LIST.sql
+      target_table: SITE_LIST
+      target_schema: iris_import
+      active: true
+    - file: queries/SITE_MEMBER_LIST.sql
+      target_table: SITE_MEMBER_LIST
+      target_schema: iris_import
+      active: true
+    - file: queries/SITE_MILESTONES.sql
+      target_table: SITE_MILESTONES
+      target_schema: iris_import
+      active: true
+    - file: queries/SITE_VISIT.sql
+      target_table: SITE_VISIT
+      target_schema: iris_import
+      active: true
+    - file: queries/STUDY_ACTIVITY_PLAN.sql
+      target_table: STUDY_ACTIVITY_PLAN
+      target_schema: iris_import
+      active: true
+    - file: queries/STUDY_LIST.sql
+      target_table: STUDY_LIST
+      target_schema: iris_import
+      active: true
+    - file: queries/STUDY_MILESTONES.sql
+      target_table: STUDY_MILESTONES
+      target_schema: iris_import
+      active: true
+    - file: queries/STUDY_PARAMETER_LISTING.sql
+      target_table: STUDY_PARAMETER_LISTING
+      target_schema: iris_import
+      active: true
+    - file: queries/STUDY_REGION_TEAM_MEMBERSHIP_LISTING.sql
+      target_table: STUDY_REGION_TEAM_MEMBERSHIP_LISTING
+      target_schema: iris_import
+      active: true
+    - file: queries/STUDY_TEAM_MEMBERSHIP_LISTING.sql
+      target_table: STUDY_TEAM_MEMBERSHIP_LISTING
+      target_schema: iris_import
+      active: true
+    - file: queries/SUBJECT_STATUS_BY_SITE.sql
+      target_table: SUBJECT_STATUS_BY_SITE
+      target_schema: iris_import
+      active: true
+    - file: queries/TEAM_MEMBER_LIST_SITE_LEVEL.sql
+      target_table: TEAM_MEMBER_LIST_SITE_LEVEL
+      target_schema: iris_import
+      active: true
+    - file: queries/SITE_CONTACTS.sql
+      target_table: SITE_CONTACTS
+      target_schema: iris_import
+      active: true
+    - file: queries/REGION_SUBMISSIONS.sql
+      target_table: REGION_SUBMISSIONS
+      target_schema: iris_import
+      active: true
+    - file: queries/SITE_SUBMISSIONS.sql
+      target_table: SITE_SUBMISSIONS
+      target_schema: iris_import
+      active: true
+    - file: queries/REGION_SUBMISSION_DOCUMENTS.sql
+      target_table: REGION_SUBMISSION_DOCUMENTS
+      target_schema: iris_import
+      active: true
+    - file: queries/SITE_SUBMISSION_DOCUMENTS.sql
+      target_table: SITE_SUBMISSION_DOCUMENTS
+      target_schema: iris_import
+      active: true
+    - file: queries/REGION_DOCUMENT_TRACKING.sql
+      target_table: REGION_DOCUMENT_TRACKING
+      target_schema: iris_import
+      active: true
+    - file: queries/SITE_DOCUMENT_TRACKING.sql
+      target_table: SITE_DOCUMENT_TRACKING
+      target_schema: iris_import
+      active: true
+    - file: queries/SITE_ICD.sql
+      target_table: SITE_ICD
+      target_schema: iris_import
+      active: true
+    - file: queries/COMPLIANCE_ISSUES.sql
+      target_table: COMPLIANCE_ISSUES
+      target_schema: SITE
+      active: true
+    data4actions:
+    - file: queries/data4action_site_visit.sql
+      target_table: d4a_site_visit
+      target_schema: iris_import
+      active: true
+    - file: queries/data4action_site_visit_report.sql
+      target_table: d4a_site_visit_report
+      target_schema: iris_import
+      active: true
 test:
   log_dir: /mnt/usrfiles/bgcrh/support/dsdi_test/iris-cedar-ingest/logs
   fernet_key: /.fernet_key
   email_recipients:
    - dsoe_si@beigene.com
+  data4action:
+    host: "bg-beone-db-d-1.cijvcub5gps8.us-west-2.rds.amazonaws.com"
+    dbname: "data4action"
+    port: 5432
+    user: "data4action_test_owner"
+    password: "data4action_pw"
+    active: true
   queries:
-  - file: queries/ENROLLMENT_FORECAST.sql
-    target_table: ENROLLMENT_FORECAST
-    target_schema: iris_import
-    active: true
-  - file: queries/ISSUE_AND_ACTIONS.sql
-    target_table: ISSUE_AND_ACTIONS
-    target_schema: iris_import
-    active: true
-  - file: queries/PD.sql
-    target_table: PD
-    target_schema: iris_import
-    active: true
-  - file: queries/REGION_LIST.sql
-    target_table: REGION_LIST
-    target_schema: iris_import
-    active: true
-  - file: queries/REGION_MILESTONES.sql
-    target_table: REGION_MILESTONES
-    target_schema: iris_import
-    active: true
-  - file: queries/SITE_LIST.sql
-    target_table: SITE_LIST
-    target_schema: iris_import
-    active: true
-  - file: queries/SITE_MEMBER_LIST.sql
-    target_table: SITE_MEMBER_LIST
-    target_schema: iris_import
-    active: true
-  - file: queries/SITE_MILESTONES.sql
-    target_table: SITE_MILESTONES
-    target_schema: iris_import
-    active: true
-  - file: queries/SITE_VISIT.sql
-    target_table: SITE_VISIT
-    target_schema: iris_import
-    active: true
-  - file: queries/STUDY_ACTIVITY_PLAN.sql
-    target_table: STUDY_ACTIVITY_PLAN
-    target_schema: iris_import
-    active: true
-  - file: queries/STUDY_LIST.sql
-    target_table: STUDY_LIST
-    target_schema: iris_import
-    active: true
-  - file: queries/STUDY_MILESTONES.sql
-    target_table: STUDY_MILESTONES
-    target_schema: iris_import
-    active: true
-  - file: queries/STUDY_PARAMETER_LISTING.sql
-    target_table: STUDY_PARAMETER_LISTING
-    target_schema: iris_import
-    active: true
-  - file: queries/STUDY_REGION_TEAM_MEMBERSHIP_LISTING.sql
-    target_table: STUDY_REGION_TEAM_MEMBERSHIP_LISTING
-    target_schema: iris_import
-    active: true
-  - file: queries/STUDY_TEAM_MEMBERSHIP_LISTING.sql
-    target_table: STUDY_TEAM_MEMBERSHIP_LISTING
-    target_schema: iris_import
-    active: true
-  - file: queries/SUBJECT_STATUS_BY_SITE.sql
-    target_table: SUBJECT_STATUS_BY_SITE
-    target_schema: iris_import
-    active: true
-  - file: queries/TEAM_MEMBER_LIST_SITE_LEVEL.sql
-    target_table: TEAM_MEMBER_LIST_SITE_LEVEL
-    target_schema: iris_import
-    active: true
-  - file: queries/SITE_CONTACTS.sql
-    target_table: SITE_CONTACTS
-    target_schema: iris_import
-    active: true
-  - file: queries/SITE_SUBMISSIONS.sql
-    target_table: SITE_SUBMISSIONS
-    target_schema: iris_import
-    active: true
+    CEDAR:
+    - file: queries/ENROLLMENT_FORECAST.sql
+      target_table: ENROLLMENT_FORECAST
+      target_schema: iris_import
+      active: true
+    - file: queries/ISSUE_AND_ACTIONS.sql
+      target_table: ISSUE_AND_ACTIONS
+      target_schema: iris_import
+      active: true
+    - file: queries/PD.sql
+      target_table: PD
+      target_schema: iris_import
+      active: true
+    - file: queries/REGION_LIST.sql
+      target_table: REGION_LIST
+      target_schema: iris_import
+      active: true
+    - file: queries/REGION_MILESTONES.sql
+      target_table: REGION_MILESTONES
+      target_schema: iris_import
+      active: true
+    - file: queries/SITE_LIST.sql
+      target_table: SITE_LIST
+      target_schema: iris_import
+      active: true
+    - file: queries/SITE_MEMBER_LIST.sql
+      target_table: SITE_MEMBER_LIST
+      target_schema: iris_import
+      active: true
+    - file: queries/SITE_MILESTONES.sql
+      target_table: SITE_MILESTONES
+      target_schema: iris_import
+      active: true
+    - file: queries/SITE_VISIT.sql
+      target_table: SITE_VISIT
+      target_schema: iris_import
+      active: true
+    - file: queries/STUDY_ACTIVITY_PLAN.sql
+      target_table: STUDY_ACTIVITY_PLAN
+      target_schema: iris_import
+      active: true
+    - file: queries/STUDY_LIST.sql
+      target_table: STUDY_LIST
+      target_schema: iris_import
+      active: true
+    - file: queries/STUDY_MILESTONES.sql
+      target_table: STUDY_MILESTONES
+      target_schema: iris_import
+      active: true
+    - file: queries/STUDY_PARAMETER_LISTING.sql
+      target_table: STUDY_PARAMETER_LISTING
+      target_schema: iris_import
+      active: true
+    - file: queries/STUDY_REGION_TEAM_MEMBERSHIP_LISTING.sql
+      target_table: STUDY_REGION_TEAM_MEMBERSHIP_LISTING
+      target_schema: iris_import
+      active: true
+    - file: queries/STUDY_TEAM_MEMBERSHIP_LISTING.sql
+      target_table: STUDY_TEAM_MEMBERSHIP_LISTING
+      target_schema: iris_import
+      active: true
+    - file: queries/SUBJECT_STATUS_BY_SITE.sql
+      target_table: SUBJECT_STATUS_BY_SITE
+      target_schema: iris_import
+      active: true
+    - file: queries/TEAM_MEMBER_LIST_SITE_LEVEL.sql
+      target_table: TEAM_MEMBER_LIST_SITE_LEVEL
+      target_schema: iris_import
+      active: true
+    - file: queries/SITE_CONTACTS.sql
+      target_table: SITE_CONTACTS
+      target_schema: iris_import
+      active: true
+    - file: queries/REGION_SUBMISSIONS.sql
+      target_table: REGION_SUBMISSIONS
+      target_schema: iris_import
+      active: true
+    - file: queries/SITE_SUBMISSIONS.sql
+      target_table: SITE_SUBMISSIONS
+      target_schema: iris_import
+      active: true
+    - file: queries/REGION_SUBMISSION_DOCUMENTS.sql
+      target_table: REGION_SUBMISSION_DOCUMENTS
+      target_schema: iris_import
+      active: true
+    - file: queries/SITE_SUBMISSION_DOCUMENTS.sql
+      target_table: SITE_SUBMISSION_DOCUMENTS
+      target_schema: iris_import
+      active: true
+    - file: queries/REGION_DOCUMENT_TRACKING.sql
+      target_table: REGION_DOCUMENT_TRACKING
+      target_schema: iris_import
+      active: true
+    - file: queries/SITE_DOCUMENT_TRACKING.sql
+      target_table: SITE_DOCUMENT_TRACKING
+      target_schema: iris_import
+      active: true
+    - file: queries/SITE_ICD.sql
+      target_table: SITE_ICD
+      target_schema: iris_import
+      active: true
+    - file: queries/COMPLIANCE_ISSUES.sql
+      target_table: COMPLIANCE_ISSUES
+      target_schema: SITE
+      active: true
+    data4actions:
+    - file: queries/data4action_site_visit.sql
+      target_table: d4a_site_visit
+      target_schema: iris_import
+      active: true
+    - file: queries/data4action_site_visit_report.sql
+      target_table: d4a_site_visit_report
+      target_schema: iris_import
+      active: true
 prod:
   log_dir: /mnt/usrfiles/bgcrh/support/RAdmin/DATA_EXECUTION_LOGS/IRIS_CEDAR_INGEST
   fernet_key: /.fernet_key
   email_recipients:
    - dsoe_si@beigene.com
+  data4action:
+    host: "bg-beone-db-d-1.cijvcub5gps8.us-west-2.rds.amazonaws.com"
+    dbname: "data4action"
+    port: 5432
+    user: "data4action_prod_owner"
+    password: "data4action_pw"
+    active: true
   queries:
-  - file: queries/ENROLLMENT_FORECAST.sql
-    target_table: ENROLLMENT_FORECAST
-    target_schema: iris_import
-    active: true
-  - file: queries/ISSUE_AND_ACTIONS.sql
-    target_table: ISSUE_AND_ACTIONS
-    target_schema: iris_import
-    active: true
-  - file: queries/PD.sql
-    target_table: PD
-    target_schema: iris_import
-    active: true
-  - file: queries/REGION_LIST.sql
-    target_table: REGION_LIST
-    target_schema: iris_import
-    active: true
-  - file: queries/REGION_MILESTONES.sql
-    target_table: REGION_MILESTONES
-    target_schema: iris_import
-    active: true
-  - file: queries/SITE_LIST.sql
-    target_table: SITE_LIST
-    target_schema: iris_import
-    active: true
-  - file: queries/SITE_MEMBER_LIST.sql
-    target_table: SITE_MEMBER_LIST
-    target_schema: iris_import
-    active: true
-  - file: queries/SITE_MILESTONES.sql
-    target_table: SITE_MILESTONES
-    target_schema: iris_import
-    active: true
-  - file: queries/SITE_VISIT.sql
-    target_table: SITE_VISIT
-    target_schema: iris_import
-    active: true
-  - file: queries/STUDY_ACTIVITY_PLAN.sql
-    target_table: STUDY_ACTIVITY_PLAN
-    target_schema: iris_import
-    active: true
-  - file: queries/STUDY_LIST.sql
-    target_table: STUDY_LIST
-    target_schema: iris_import
-    active: true
-  - file: queries/STUDY_MILESTONES.sql
-    target_table: STUDY_MILESTONES
-    target_schema: iris_import
-    active: true
-  - file: queries/STUDY_PARAMETER_LISTING.sql
-    target_table: STUDY_PARAMETER_LISTING
-    target_schema: iris_import
-    active: true
-  - file: queries/STUDY_REGION_TEAM_MEMBERSHIP_LISTING.sql
-    target_table: STUDY_REGION_TEAM_MEMBERSHIP_LISTING
-    target_schema: iris_import
-    active: true
-  - file: queries/STUDY_TEAM_MEMBERSHIP_LISTING.sql
-    target_table: STUDY_TEAM_MEMBERSHIP_LISTING
-    target_schema: iris_import
-    active: true
-  - file: queries/SUBJECT_STATUS_BY_SITE.sql
-    target_table: SUBJECT_STATUS_BY_SITE
-    target_schema: iris_import
-    active: true
-  - file: queries/TEAM_MEMBER_LIST_SITE_LEVEL.sql
-    target_table: TEAM_MEMBER_LIST_SITE_LEVEL
-    target_schema: iris_import
-    active: true
-  - file: queries/SITE_CONTACTS.sql
-    target_table: SITE_CONTACTS
-    target_schema: iris_import
-    active: true
-  - file: queries/SITE_SUBMISSIONS.sql
-    target_table: SITE_SUBMISSIONS
-    target_schema: iris_import
-    active: true
+    CEDAR:
+    - file: queries/ENROLLMENT_FORECAST.sql
+      target_table: ENROLLMENT_FORECAST
+      target_schema: iris_import
+      active: true
+    - file: queries/ISSUE_AND_ACTIONS.sql
+      target_table: ISSUE_AND_ACTIONS
+      target_schema: iris_import
+      active: true
+    - file: queries/PD.sql
+      target_table: PD
+      target_schema: iris_import
+      active: true
+    - file: queries/REGION_LIST.sql
+      target_table: REGION_LIST
+      target_schema: iris_import
+      active: true
+    - file: queries/REGION_MILESTONES.sql
+      target_table: REGION_MILESTONES
+      target_schema: iris_import
+      active: true
+    - file: queries/SITE_LIST.sql
+      target_table: SITE_LIST
+      target_schema: iris_import
+      active: true
+    - file: queries/SITE_MEMBER_LIST.sql
+      target_table: SITE_MEMBER_LIST
+      target_schema: iris_import
+      active: true
+    - file: queries/SITE_MILESTONES.sql
+      target_table: SITE_MILESTONES
+      target_schema: iris_import
+      active: true
+    - file: queries/SITE_VISIT.sql
+      target_table: SITE_VISIT
+      target_schema: iris_import
+      active: true
+    - file: queries/STUDY_ACTIVITY_PLAN.sql
+      target_table: STUDY_ACTIVITY_PLAN
+      target_schema: iris_import
+      active: true
+    - file: queries/STUDY_LIST.sql
+      target_table: STUDY_LIST
+      target_schema: iris_import
+      active: true
+    - file: queries/STUDY_MILESTONES.sql
+      target_table: STUDY_MILESTONES
+      target_schema: iris_import
+      active: true
+    - file: queries/STUDY_PARAMETER_LISTING.sql
+      target_table: STUDY_PARAMETER_LISTING
+      target_schema: iris_import
+      active: true
+    - file: queries/STUDY_REGION_TEAM_MEMBERSHIP_LISTING.sql
+      target_table: STUDY_REGION_TEAM_MEMBERSHIP_LISTING
+      target_schema: iris_import
+      active: true
+    - file: queries/STUDY_TEAM_MEMBERSHIP_LISTING.sql
+      target_table: STUDY_TEAM_MEMBERSHIP_LISTING
+      target_schema: iris_import
+      active: true
+    - file: queries/SUBJECT_STATUS_BY_SITE.sql
+      target_table: SUBJECT_STATUS_BY_SITE
+      target_schema: iris_import
+      active: true
+    - file: queries/TEAM_MEMBER_LIST_SITE_LEVEL.sql
+      target_table: TEAM_MEMBER_LIST_SITE_LEVEL
+      target_schema: iris_import
+      active: true
+    - file: queries/SITE_CONTACTS.sql
+      target_table: SITE_CONTACTS
+      target_schema: iris_import
+      active: true
+    - file: queries/REGION_SUBMISSIONS.sql
+      target_table: REGION_SUBMISSIONS
+      target_schema: iris_import
+      active: true
+    - file: queries/SITE_SUBMISSIONS.sql
+      target_table: SITE_SUBMISSIONS
+      target_schema: iris_import
+      active: true
+    - file: queries/REGION_SUBMISSION_DOCUMENTS.sql
+      target_table: REGION_SUBMISSION_DOCUMENTS
+      target_schema: iris_import
+      active: true
+    - file: queries/SITE_SUBMISSION_DOCUMENTS.sql
+      target_table: SITE_SUBMISSION_DOCUMENTS
+      target_schema: iris_import
+      active: true
+    - file: queries/REGION_DOCUMENT_TRACKING.sql
+      target_table: REGION_DOCUMENT_TRACKING
+      target_schema: iris_import
+      active: true
+    - file: queries/SITE_DOCUMENT_TRACKING.sql
+      target_table: SITE_DOCUMENT_TRACKING
+      target_schema: iris_import
+      active: true
+    - file: queries/SITE_ICD.sql
+      target_table: SITE_ICD
+      target_schema: iris_import
+      active: true
+    - file: queries/COMPLIANCE_ISSUES.sql
+      target_table: COMPLIANCE_ISSUES
+      target_schema: SITE
+      active: true
+    data4actions:
+    - file: queries/data4action_site_visit.sql
+      target_table: d4a_site_visit
+      target_schema: iris_import
+      active: true
+    - file: queries/data4action_site_visit_report.sql
+      target_table: d4a_site_visit_report
+      target_schema: iris_import
+      active: true
