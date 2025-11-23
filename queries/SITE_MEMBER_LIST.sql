@@ -14,7 +14,7 @@ adr.PROVINCE STATE,
 adr.COUNTRY,
 adr.ZIPCODE POSTAL_CODE,
 st.START_DT STARTDATE,
-'' ENDDATE,
+CAST('' as date) ENDDATE,
 'etl.user' AS etl_by,
 sysdate AS etl_at
 FROM S_PTL_ST_CON_LS st
@@ -41,7 +41,7 @@ adr.PROVINCE,
 adr.COUNTRY,
 adr.ZIPCODE POSTAL_CODE,
 st.START_DT,
-'' ENDDATE,
+st.END_DT ENDDATE,
 'etl.user' AS etl_by,
 sysdate AS etl_at
 FROM S_PTL_STCONHIST st
