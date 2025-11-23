@@ -374,11 +374,11 @@ test:
     - file: queries/data4action_site_visit.sql
       target_table: d4a_site_visit
       target_schema: iris_import
-      active: true
+      active: false
     - file: queries/data4action_site_visit_report.sql
       target_table: d4a_site_visit_report
       target_schema: iris_import
-      active: true
+      active: false
 prod:
   log_dir: /mnt/usrfiles/bgcrh/support/RAdmin/DATA_EXECUTION_LOGS/IRIS_CEDAR_INGEST
   fernet_key: /.fernet_key
@@ -501,8 +501,8 @@ prod:
     - file: queries/data4action_site_visit.sql
       target_table: d4a_site_visit
       target_schema: iris_import
-      active: true
+      active: false
     - file: queries/data4action_site_visit_report.sql
       target_table: d4a_site_visit_report
       target_schema: iris_import
-      active: true
+      active: false
