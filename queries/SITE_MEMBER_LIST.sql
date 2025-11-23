@@ -1,34 +1,53 @@
-SELECT DISTINCT 
-                t5105.study_name                STUDY,
-                t5105.region_name               REGION_NAME,
-                t5105.study_site_identification STUDY_SITE_ID__,
-                t5105.site_name                 SITE_NAME,
-                t5105.study_site_status_code STUDY_SITE_STATUS,
-                t131205.fst_name                FIRST_NAME,
-                t131205.last_name              LAST_NAME ,
-                t131205.email_address          EMAIL_ADDRESS ,
-                t130209.study_site_contact_role TYPE,
-                t131205.st_address1            STREET_ADDRESS ,
-                t131205.city_name               CITY,
-                t131205.state_name              STATE,
-                t131205.country_name            COUNTRY,
-                t131205.postal_code             POSTAL_CODE,
-                t130209.aux1_changed_on_dt      STARTDATE,
-                t130209.aux2_changed_on_dt      ENDDATE,
-    'etl.user' AS ETL_BY,
-    SYSDATE AS ETL_AT
-                
-FROM            CTMS_CDA.V_w_rxi_study_site_d T5105,
-                CTMS_CDA.V_w_rxi_study_site_con_dhl T130209,
-                CTMS_CDA.V_w_party_per_d T131205
-WHERE           
-	   T5105.row_wid = T130209.study_site_wid
-       AND T130209.study_site_contact_wid = T131205.row_wid
-       AND T130209.delete_flg = 'N'
-       AND T130209.merge_flag = 'N'
-       AND T131205.delete_flg = 'N'
-       AND T131205.merge_flag = 'N'
-       AND Nvl(T5105.delete_flg, 'N') = 'N'
-       AND Nvl(T5105.merge_flag, 'N') = 'N'
-
-ORDER BY 1,2,3
+SELECT DISTINCT
+ptcl.PTCL_NUM STUDY,
+rgn.REGION_CD REGION_NAME,
+ste.SITE_NUM STUDY_SITE_ID__,
+org.NAME SITE_NAME,
+ste.STATUS_CD STUDY_SITE_STATUS,
+con.FST_NAME FIRST_NAME,
+con.LAST_NAME,
+con.email_addr EMAIL_ADDRESS,
+st.RELATION_TYPE_CD AS "TYPE",
+adr.addr STREET_ADDRESS,
+adr.CITY,
+adr.PROVINCE STATE,
+adr.COUNTRY,
+adr.ZIPCODE POSTAL_CODE,
+st.START_DT STARTDATE,
+CAST('' as date) ENDDATE,
+'etl.user' AS etl_by,
+sysdate AS etl_at
+FROM S_PTL_ST_CON_LS st
+LEFT JOIN S_PTCL_SITE_LS ste ON ste.ROW_ID = st.PTCL_SITE_ID
+LEFT JOIN S_ORG_EXT org ON org.ROW_ID = ste.SITE_ORG_ID
+LEFT JOIN S_CONTACT con ON CON.ROW_ID = st.AFFL_CON_ID
+LEFT JOIN ( SELECT * FROM S_CL_PTCL_LS WHERE PAR_PTCL_ID IS NULL) ptcl ON ptcl.ROW_ID = ste.CL_PTCL_ID
+LEFT JOIN ( SELECT * FROM S_CL_PTCL_LS WHERE PAR_PTCL_ID IS NOT NULL) rgn ON rgn.ROW_ID = ste.PTCL_RGN_ID 
+LEFT JOIN S_ADDR_PER adr ON adr.ROW_ID = st.PR_PER_ADDR_ID
+UNION
+SELECT DISTINCT
+ptcl.PTCL_NUM STUDY,
+rgn.REGION_CD REGION_NAME,
+ste.SITE_NUM STUDY_SITE_ID__,
+org.NAME SITE_NAME,
+ste.STATUS_CD STUDY_SITE_STATUS,
+con.FST_NAME,
+con.LAST_NAME,
+con.email_addr,
+st.RELATION_TYPE_CD AS "TYPE",
+adr.addr STREET_ADDRESS,
+adr.CITY,
+adr.PROVINCE,
+adr.COUNTRY,
+adr.ZIPCODE POSTAL_CODE,
+st.START_DT,
+st.END_DT ENDDATE,
+'etl.user' AS etl_by,
+sysdate AS etl_at
+FROM S_PTL_STCONHIST st
+LEFT JOIN S_PTCL_SITE_LS ste ON ste.ROW_ID = st.PTCL_SITE_ID
+LEFT JOIN S_ORG_EXT org ON org.ROW_ID = ste.SITE_ORG_ID
+LEFT JOIN S_CONTACT con ON CON.ROW_ID = st.AFFL_CON_ID
+LEFT JOIN ( SELECT * FROM S_CL_PTCL_LS WHERE PAR_PTCL_ID IS NULL) ptcl ON ptcl.ROW_ID = ste.CL_PTCL_ID
+LEFT JOIN ( SELECT * FROM S_CL_PTCL_LS WHERE PAR_PTCL_ID IS NOT NULL) rgn ON rgn.ROW_ID = ste.PTCL_RGN_ID 
+LEFT JOIN S_ADDR_PER adr ON adr.ROW_ID = st.PR_PER_ADDR_ID

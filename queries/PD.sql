@@ -113,14 +113,14 @@ from
        s_evt_act.ASSESS_1 AS Programmed_PD,
        s_evt_act.todo_due_dt AS PD_CORE_TEAM_REVIEW_DATE,
        s_evt_act.x_hsgbu_comments_5 as PD_CORE_TEAM_REVIEW_COMMENTS
-FROM   CTMS_CDA.V_s_evt_act s_evt_act,
-       CTMS_CDA.V_s_evt_act_x s_evt_act_x,
-       CTMS_CDA.V_s_ptcl_site_ls s_ptcl_site_ls,
+FROM   s_evt_act s_evt_act,
+       s_evt_act_x s_evt_act_x,
+       s_ptcl_site_ls s_ptcl_site_ls,
        (SELECT *
-        FROM   CTMS_CDA.V_s_cl_ptcl_ls
+        FROM   s_cl_ptcl_ls
         WHERE  par_ptcl_id IS NULL) ptcl,
        (SELECT *
-        FROM   CTMS_CDA.V_s_cl_ptcl_ls
+        FROM   s_cl_ptcl_ls
         WHERE  par_ptcl_id IS NOT NULL) rgn,
        s_user reviewer,
        s_user pd_created,

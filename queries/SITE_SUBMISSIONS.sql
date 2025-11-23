@@ -1,6 +1,7 @@
 select
 PTCL.PTCL_NUM as Study,
-SITE.SITE_NUM as Site_num, 
+rgn.REGION_CD Region,
+STE.SITE_NUM as Site_num, 
 s_evt_act.row_id as submission_id,
 s_evt_act.todo_cd as submission_type,
 s_evt_act_x.attrib_07 as submission_name,
@@ -26,11 +27,13 @@ reviewer.email_addr as reviewer,
 sysdate AS etl_at
 FROM S_EVT_ACT s_evt_act
 left join S_EVT_ACT_X s_evt_act_x on s_evt_act_x.par_row_id = s_evt_act.row_id
-LEFT JOIN (SELECT * FROM S_CL_PTCL_LS WHERE PAR_PTCL_ID IS NULL ) PTCL ON s_evt_act.cl_ptcl_id = PTCL.ROW_ID
-LEFT JOIN S_PTCL_SITE_LS SITE ON s_evt_act.cl_ptcl_st_id = SITE.ROW_ID
-LEFT JOIN s_org_ext sorg on sorg.par_row_id = site.site_org_id
+LEFT JOIN S_PTCL_SITE_LS STE ON s_evt_act.cl_ptcl_st_id = STE.ROW_ID
+LEFT JOIN (SELECT * FROM S_CL_PTCL_LS WHERE PAR_PTCL_ID IS NOT NULL) rgn ON rgn.ROW_ID = ste.PTCL_RGN_ID
+LEFT JOIN (SELECT * FROM S_CL_PTCL_LS WHERE PAR_PTCL_ID IS NULL) ptcl ON ptcl.ROW_ID = ste.CL_PTCL_ID 
+LEFT JOIN s_org_ext sorg on sorg.par_row_id = ste.site_org_id
 LEFT JOIN S_CONTACT usr ON s_evt_act_x.attrib_06 = usr.PERSON_UID
 LEFT JOIN S_CONTACT reviewer ON s_evt_act_x.attrib_36 = reviewer.PERSON_UID
 LEFT JOIN S_PTCL_VER_LS ver ON s_evt_act.x_hsgbu_ptcl_ver_id = ver.row_id
 where s_evt_act.subtype_cd = 'Submission' 
 and s_evt_act.cl_ptcl_id is not null
+AND ste.CL_PTCL_ID IS NOT NULL
