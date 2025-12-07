@@ -8,7 +8,7 @@
   ver_x.attrib_47 as VERSION_COMMENTS,
   ver_d.TODO_CD AS TODO_CD,
   ver_dx.attrib_14 as FORECAST_SEQUENCE,
-  ver_dx.attrib_07 as PERIOD,
+  TO_CHAR(TO_DATE(ver_dx.attrib_07,'MON-YYYY'),'YYYY-MM') as PERIOD,
   ver_d.x_hsgbu_edc_cohort as STUDY_PARAMETER_NAME,
   ver_dx.attrib_19 AS SCREENING_COUNT,
   ver_dx.attrib_20 as ENROLMENT_COUNT,
