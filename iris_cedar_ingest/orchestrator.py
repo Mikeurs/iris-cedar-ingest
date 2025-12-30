@@ -42,7 +42,7 @@ def orchestrate(config: dict, secrets: dict) -> None:
                 "port": config['data4action']["port"],
                 "dbname": config['data4action']["dbname"],
                 "user": config['data4action']["user"],
-                "password": config['data4action']["password"]    
+                "password": secrets[config['data4action']["password"]]    
             }
             #staging = PsycopgDatabase(secrets["non_sae_connection_str"])
             source = PsycopgDatabase(source_db_conn_str)
