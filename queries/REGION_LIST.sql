@@ -33,3 +33,4 @@ LEFT JOIN (
     LEFT JOIN (SELECT * FROM s_cl_ptcl_ls WHERE PAR_PTCL_ID IS NOT NULL)reg on st.PTCL_RGN_ID = reg.row_id
     LEFT JOIN (SELECT * FROM s_cl_ptcl_ls WHERE PAR_PTCL_ID IS NULL)ptcl on st.CL_PTCL_ID = ptcl.row_id )
     GROUP BY STUDY, REGION )dts ON dts.STUDY = ptcl.PTCL_NUM AND dts.REGION = st.REGION_CD
+WHERE st.PAR_PTCL_ID IS NOT NULL
