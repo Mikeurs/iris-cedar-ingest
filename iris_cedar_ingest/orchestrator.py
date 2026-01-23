@@ -35,14 +35,14 @@ def orchestrate(config: dict, secrets: dict) -> None:
         if source_name == "CEDAR":
             # Connect to CEDAR database
             source = OracleDatabase(secrets["cedar_connection"])
-            source.execute("BEGIN APPS.INIT_GVA('CTMS_CDA','', 'NA/Dummy'); END;")
+            source.execute("BEGIN APPS.INIT_GVA('CTMS','', 'NA/Dummy'); END;")
         elif source_name == "data4actions":
             source_db_conn_str = {
                 "host": config['data4action']["host"],
                 "port": config['data4action']["port"],
                 "dbname": config['data4action']["dbname"],
                 "user": config['data4action']["user"],
-                "password": config['data4action']["password"]    
+                "password": secrets[config['data4action']["password"]]    
             }
             #staging = PsycopgDatabase(secrets["non_sae_connection_str"])
             source = PsycopgDatabase(source_db_conn_str)
