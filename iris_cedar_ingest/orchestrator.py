@@ -35,7 +35,7 @@ def orchestrate(config: dict, secrets: dict) -> None:
         if source_name == "CEDAR":
             # Connect to CEDAR database
             source = OracleDatabase(secrets["cedar_connection"])
-            source.execute("BEGIN APPS.INIT_GVA('CTMS_CDA','', 'NA/Dummy'); END;")
+            source.execute("BEGIN APPS.INIT_GVA('CTMS','', 'NA/Dummy'); END;")
         elif source_name == "data4actions":
             source_db_conn_str = {
                 "host": config['data4action']["host"],
