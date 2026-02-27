@@ -1,5 +1,5 @@
 select distinct 
-STUDY,	
+STUDY,
 STUDY_REGION,
 STUDY_SITE,
 ISSUE_ID,
