@@ -243,6 +243,10 @@ dev:
       target_table: COMPLIANCE_ISSUES
       target_schema: SITE
       active: true
+    - file: queries/SAE_REPORT.sql
+      target_table: SAE_REPORT
+      target_schema: iris_import
+      active: true
     data4actions:
     - file: queries/data4action_site_visit.sql
       target_table: d4a_site_visit
@@ -370,6 +374,10 @@ test:
       target_table: COMPLIANCE_ISSUES
       target_schema: SITE
       active: true
+    - file: queries/SAE_REPORT.sql
+      target_table: SAE_REPORT
+      target_schema: iris_import
+      active: true
     data4actions:
     - file: queries/data4action_site_visit.sql
       target_table: d4a_site_visit
@@ -496,6 +504,10 @@ prod:
     - file: queries/COMPLIANCE_ISSUES.sql
       target_table: COMPLIANCE_ISSUES
       target_schema: SITE
+      active: true
+    - file: queries/SAE_REPORT.sql
+      target_table: SAE_REPORT
+      target_schema: iris_import
       active: true
     data4actions:
     - file: queries/data4action_site_visit.sql
