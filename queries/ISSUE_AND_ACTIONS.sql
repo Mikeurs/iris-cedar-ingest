@@ -1,3 +1,4 @@
+
 select distinct 
 STUDY,
 STUDY_REGION,
